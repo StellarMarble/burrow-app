@@ -1,6 +1,56 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "A dispersion trade is a short bet on implied correlation.",
+      "body": "Index variance is a weighted sum of single-stock variances plus a cross term driven by correlation. A dispersion trade sells index options and buys options on the components, so it is a bet on **implied correlation** being too high. The edge is structural: index implied correlation has typically sat above subsequent realized correlation, because index puts get bought as portfolio insurance. The catch is that correlation spikes toward one in a crash, exactly when the short index leg hurts most. You collect a premium for being short a crowded hedge, and the payout arrives in a different regime from the loss.",
+      "depth": "Weight the legs by vega or by variance, or you are accidentally directional on the level of vol. Variance swaps match the exposure cleanly. Delta-hedged option strips need constant rebalancing, and costs across dozens of single-name books can eat much of the premium.",
+      "id": "burrow-0611",
+      "date": "2026-11-28"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "insight",
+      "hook": "Try 100 useless strategies and the best one looks like Sharpe 1.",
+      "body": "Run 100 strategies with zero true edge and keep the winner. The expected maximum of N independent noise Sharpes grows with roughly the square root of 2 ln N standard errors, about 2.5 for N = 100. Over five years of daily data, one standard error of annualized Sharpe is roughly 0.45, so the winner shows a Sharpe near **1.1 from luck alone**. Every parameter sweep, every indicator you tried and dropped, counts as a trial. If you did not log how many you ran, you cannot correct for them.",
+      "depth": "Bailey and López de Prado's deflated Sharpe ratio raises the hurdle by the expected maximum across trials, adjusted for skew and kurtosis. Its inputs are your trial count and the variance of Sharpes across them. Honestly tracking N is the hard part, not the formula.",
+      "id": "burrow-0612",
+      "date": "2026-11-28"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Prompting alone does not make you the author, says the Copyright Office.",
+      "body": "The Copyright Office's January 2025 report on AI outputs concluded that prompts alone do not give a user enough control to be the author of what the model returns. Human authorship attaches to expressive inputs you supply, to creative selection and arrangement, and to your own modifications. In March 2025 the D.C. Circuit affirmed in Thaler v. Perlmutter that a work needs a human author. **Prompt-only output is likely unprotectable**, so a delivered asset may carry thin or no copyright, whatever the originality warranty says.",
+      "depth": "Practical trail: ask vendors for records of human edits, treat purely generated elements like public-domain material in chain of title, and check whether your E&O application asks about AI use. Registration requires disclosing and disclaiming non-human material.",
+      "id": "burrow-0613",
+      "date": "2026-11-28"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "mechanism",
+      "hook": "Finite samples make fair coins look anti-streaky.",
+      "body": "Flip a fair coin four times. For every sequence with at least one heads in the first three flips, compute the share of heads that immediately follow a heads. Average those shares across the 14 qualifying sequences and you get **40.5 percent, not 50**. Selecting streaks inside a short window biases the estimate downward. Miller and Sanjurjo used this to show that the classic study finding no hot hand in basketball was built on a biased test. The same trap sits inside any trader's analysis of what happens after a win streak.",
+      "depth": "Gilovich, Vallone and Tversky's 1985 paper concluded the hot hand was an illusion. Miller and Sanjurjo (Econometrica, 2018) corrected the bias and found evidence of streak shooting. Whether markets have hot hands is a separate question, but your own streak analysis needs the same correction.",
+      "id": "burrow-0614",
+      "date": "2026-11-28"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "callback",
+      "hook": "Recall it: how do you stop two MFNs feeding each other?",
+      "body": "Two co-stars, each holding a favored-nations clause pegged to the other. One gets a bump, the second clause fires, which fires the first again. Before you read on, ask what the clause is comparing against. The answer is a carve-out: **exclude terms obtained through an MFN** from the benchmark, so a bump can never count as a comparator. Many drafters also add a cap or a stated order of priority, so the loop has a floor and a ceiling.",
+      "depth": "It matters again because the loop appears only when both clauses are live, often months apart. Read the comparison definition in every MFN you sign, and ask what other MFNs already exist on the picture before you accept yours.",
+      "id": "burrow-0615",
+      "date": "2026-11-28"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "Test it by muting your dialogue track and listening to the ambience alone. If you can't tell the kitchen from the car, the listener can't either. Change the room tone, not the script.",
       "id": "burrow-0500",
       "date": "2026-11-05"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Your SPX monthly stopped trading a session before it expired.",
-      "body": "Standard SPX monthly options expire on the third Friday, but they are AM-settled. Trading stops at Thursday's close, and the settlement value comes from the **opening prices** of the index constituents on Friday. The weekly SPXW series is PM-settled, so two contracts can share an expiration date and still be different instruments. If you hold a monthly spread into expiry, you carry a full overnight gap that you cannot trade out of in the option. A futures or ETF hedge is a different exposure with its own basis. Pin risk is murkier too, because the final settle is not any price you saw trade.",
-      "depth": "Check the root symbol and settlement style before you roll or close. Same date, different cutoff. VIX options have a similar quirk: they settle on a special opening quotation built from SPX option prices on Wednesday morning, not on a traded VIX print.",
-      "id": "burrow-0491",
-      "date": "2026-11-04"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "callback",
-      "hook": "Recall it: why do 100 junk strategies yield a 1.3 Sharpe?",
-      "body": "Hint: the standard error of a zero-skill Sharpe over five years is about 0.45, and you ran 100 trials. The best of N noise draws sits roughly sigma times the square root of 2 ln N above zero. That is about three standard errors, or a Sharpe near 1.3. The answer is **selection, not skill**. The winner is the luckiest noise in your search space, so the number of variants you tried, including the ones you discarded, is part of the result.",
-      "depth": "Report the trial count next to every Sharpe. Without it the number cannot be interpreted, and it is exactly the input a deflated Sharpe calculation needs.",
-      "id": "burrow-0492",
-      "date": "2026-11-04"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "insight",
-      "hook": "Investors realize gains about 1.5 times as often as losses.",
-      "body": "Terrance Odean's 1998 study of a discount brokerage's accounts found that investors sold winners at a much higher rate than losers. Reported figures were roughly 15% of paper gains realized against roughly 10% of paper losses. Loss aversion makes closing a loser feel like **crystallizing the mistake**, so the position stays open. It is also backwards on taxes, since realized losses are the ones that are useful. Odean reported that the winners people sold went on to beat the losers they kept. For a trader the fix is mechanical: decide the exit before entry, so the position never gets a vote.",
-      "depth": "The tell in your own book is holding period. If your average losing trade lasts longer than your average winner, the disposition effect is probably running your exits. Pull the numbers once a quarter.",
-      "id": "burrow-0493",
-      "date": "2026-11-04"
-    },
-    {
-      "topic": "ai-orchestration",
-      "topicLabel": "AI Systems",
-      "type": "mechanism",
-      "hook": "A tool's error message is a prompt to the agent.",
-      "body": "When a tool fails, the model reads the error text and decides what to do next. A bare \"400 Bad Request\" gives it nothing to work with, so it retries the same call or invents a workaround. An error that says **what was wrong and what a valid call looks like** lets it self-correct in one step. Name the offending parameter, state the accepted format or range, and suggest the nearest valid option. Treat every error string as part of your prompt surface. It is the one piece of instruction the agent is guaranteed to read at the exact moment it is confused.",
-      "depth": "Test it by replaying failures. Feed your actual error strings to a fresh model with only the tool schema and see if it fixes the call. If it cannot, a person reading the log will struggle too.",
-      "id": "burrow-0494",
-      "date": "2026-11-04"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "Hollywood sued over the VCR, then earned more from it than theaters.",
-      "body": "Universal and Disney sued Sony in 1976 over the Betamax. Jack Valenti told Congress in 1982 that the VCR was to the film industry what the Boston strangler was to a woman home alone. The Supreme Court ruled 5-4 for Sony in 1984. It held that home time-shifting was fair use and that selling a device **capable of substantial noninfringing uses** was not contributory infringement. Within a few years, home video revenue rivaled and then passed theatrical rentals for the studios. The technology they tried to enjoin became their largest profit center.",
-      "depth": "The Sony standard still frames tool-maker liability fights, from Grokster in 2005 to AI cases today. Statutes like Tennessee's ELVIS Act are partly a reaction to it, because they target a tool's primary purpose rather than its capacity for lawful use.",
-      "id": "burrow-0495",
-      "date": "2026-11-04"
     }
   ]
 }
