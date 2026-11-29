@@ -1,6 +1,56 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Betting double Kelly earns the same growth as betting nothing.",
+      "body": "Under a lognormal approximation, log growth is roughly g(f) = r + f(mu - r) - f^2 sigma^2 / 2. That is a parabola in your bet size f, peaking at Kelly, f* = (mu - r) / sigma^2. At 2f* the quadratic penalty exactly cancels your edge, so growth falls back to the risk-free rate while drawdowns balloon. At half Kelly you keep about 75 percent of the **growth rate** with a quarter of the variance. Short-vol books are the classic place people drift past 2f* without noticing.",
+      "depth": "The parabola is symmetric, so 1.5x Kelly gives up the same growth as 0.5x Kelly but carries triple the volatility. Your edge estimate is noisy and backtests flatter it, so error is more likely to push you right than left. That is why Thorp-style practice is fractional Kelly.",
+      "id": "burrow-0616",
+      "date": "2026-11-29"
+    },
+    {
+      "topic": "market-history",
+      "topicLabel": "Market History",
+      "type": "history",
+      "hook": "XIV died because its own rebalance had to buy the squeeze.",
+      "body": "On February 5, 2018, the VIX roughly doubled in one session, closing near 37. XIV promised the inverse of the daily return on VIX futures, so at the close it had to buy futures in size, into the same spike it was losing on. After hours its indicative value was reported down more than 90 percent. Credit Suisse accelerated the notes and they were terminated within weeks. **The product's rebalance was the marginal buyer** of the very instrument that was killing it, and the lesson is structural: leverage that resets daily must trade with the move.",
+      "depth": "A -1x daily product is short gamma on its own underlying. A one-day doubling wipes it out arithmetically, no matter how well run it is. The prospectus gave the issuer the right to accelerate after a collapse like this. Holders owned an option they had sold without reading.",
+      "id": "burrow-0617",
+      "date": "2026-11-29"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "insight",
+      "hook": "Superforecasters update often, and in small steps.",
+      "body": "In Tetlock's Good Judgment Project, the top forecasters were reported to revise their probabilities more frequently than ordinary forecasters, and in smaller increments. They treat each new fact as a modest likelihood ratio, not a verdict. The failure modes sit on both sides: big jumps overreact to vivid news, and never updating means **anchoring on your first number**. A move from 60 to 64 percent on a minor docket filing is a skill, not indecision.",
+      "depth": "Small steps also leave a trail you can score. Log each revision with a reason and you can later test which kinds of evidence you systematically over- or under-weight. That works for a trade thesis or a litigation risk estimate.",
+      "id": "burrow-0618",
+      "date": "2026-11-29"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Ross lost fair use partly because its AI was not generative.",
+      "body": "In February 2025, in Thomson Reuters v. Ross, Judge Bibas held that copying Westlaw headnotes to build a competing legal search tool was not fair use. The reasoning leaned on a commercial, non-transformative use and a substitute in the same market. Practitioners keep citing the generative-training rulings as if they settled the whole field. **The market-substitution factor** did the work here, and it cuts hardest when output competes directly with the source. The question went up on interlocutory appeal to the Third Circuit.",
+      "depth": "Check the appeal's current status before relying on it. The useful move for client advice is to ask whether the model's output substitutes for the plaintiff's product. Whether training is transformative in the abstract matters less.",
+      "id": "burrow-0619",
+      "date": "2026-11-29"
+    },
+    {
+      "topic": "story-craft",
+      "topicLabel": "Story Craft",
+      "type": "practice",
+      "hook": "In audio, anchor the listener's location by sound, first line.",
+      "body": "A reader can glance back at a page. A listener cannot, and without a picture they spend their attention guessing where they are. Fix it in the first sentence with a **sound the place makes**: a fridge compressor, gravel under tires, a gym's squeaking sneakers. One sensory anchor orients the listener faster than a sentence of description, and it frees the rest of the scene for conflict. Re-ping the anchor whenever the scene changes room or time.",
+      "depth": "Test it by playing your opening with the visual setting stripped out. If you cannot say where the scene is by the second sentence, add a sound. Do this before touching dialogue tags.",
+      "id": "burrow-0620",
+      "date": "2026-11-29"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "It matters again because synthetic-voice claims are routinely framed as copyright problems when the stronger theory is often state publicity law. The preemption defense is weakest precisely where the identity, not a recording, is the thing taken.",
       "id": "burrow-0505",
       "date": "2026-11-06"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "SPX options tax a short-term gain at a blended 26.8%.",
-      "body": "SPX options are Section 1256 contracts. 60% of any gain is taxed as long-term and 40% as short-term, whatever the holding period. At top federal rates that is 0.6 x 20% + 0.4 x 37%, a blended **26.8%**, against 37% on a one-day SPY trade in a taxable account. Positions are also marked to market on December 31. On a strategy netting 15% pre-tax, that 10.2 point rate gap is worth roughly 1.5 points of return a year. Cash settlement also removes assignment risk.",
-      "depth": "The same treatment applies to losses, and a net 1256 loss can be carried back three years against prior 1256 gains. The wash sale rule does not apply to these contracts. The cost is the year-end mark: unrealized gains are taxed whether or not you closed.",
-      "id": "burrow-0496",
-      "date": "2026-11-05"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "mechanism",
-      "hook": "Overlapping labels leak your test set into training.",
-      "body": "Say your label is a 10-day forward return. Row t and row t+1 share nine days of the same price path, so they are nearly the same observation. Random k-fold puts one in training and the other in test, and the model scores well by **memorizing neighbors**. The fix is purging: drop any training row whose label window overlaps the test fold. Then add an embargo gap after the test fold to catch serial correlation in the features. Without both, your out-of-sample number is partly in-sample.",
-      "depth": "Purged k-fold with an embargo is laid out in Marcos Lopez de Prado's Advances in Financial Machine Learning. A practical starting embargo is about the label horizon, longer if your features are slow moving averages.",
-      "id": "burrow-0497",
-      "date": "2026-11-05"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "insight",
-      "hook": "The auction winner is usually the one who overestimated most.",
-      "body": "Suppose ten bidders each estimate a common-value asset with unbiased noise. The winner is whoever's error was most positive, so the winning bid lands above true value even though every estimate was fair. This is the **winner's curse**. It gets worse as bidders are added and as estimates get noisier. The rational correction is to shade your bid below your estimate, by more when you face more competitors. It applies to any bidding war where everyone reads the same noisy comps, like a hot package or spec script.",
-      "depth": "Capen, Clapp and Campbell argued in 1971 that Gulf of Mexico oil lease bidders earned below-expected returns, a claim later debated. Lab experiments by Kagel and Levin found that inexperienced bidders routinely overbid in common-value auctions.",
-      "id": "burrow-0498",
-      "date": "2026-11-05"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Breakfast can delay your lisdexamfetamine peak by about an hour.",
-      "body": "Lisdexamfetamine converts to dextroamphetamine after absorption, but food still moves the peak. Per the label, a high-fat meal pushes time to peak back by roughly an hour, while total exposure stays about the same. So during titration, **a consistent breakfast time** matters more than what the breakfast is. If onset on Tuesday arrives later than Monday, check when and what you ate before you conclude the dose behaved differently.",
-      "depth": "Add a meal timestamp to your dose timestamp and your first-focused-work timestamp. Three clocks plus one meal line make the pattern readable. Take it to your prescriber as data; don't adjust the dose yourself on one day's reading.",
-      "id": "burrow-0499",
-      "date": "2026-11-05"
-    },
-    {
-      "topic": "story-craft",
-      "topicLabel": "Story Craft",
-      "type": "practice",
-      "hook": "In audio, a room doesn't exist until you hear it.",
-      "body": "Film gets an establishing shot for free. Audio fiction gets nothing, so the listener builds the room only from sound. Give every new location **one anchoring sound** within the first few seconds: a specific footstep surface, a distinctive reverb, a machine hum that only exists there. Then reuse that sound when you return, and the listener relocates instantly without a line of narration. Name the place in dialogue only if the sound can't carry it. Narrated scene-setting is the weakest tool you have.",
-      "depth": "Test it by muting your dialogue track and listening to the ambience alone. If you can't tell the kitchen from the car, the listener can't either. Change the room tone, not the script.",
-      "id": "burrow-0500",
-      "date": "2026-11-05"
     }
   ]
 }
