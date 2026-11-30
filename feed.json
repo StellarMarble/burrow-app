@@ -1,6 +1,56 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Your daily breakeven move is implied vol divided by sixteen.",
+      "body": "A delta-hedged long option earns roughly half gamma times the gap between realized and implied variance, every day. Theta is the rent, and implied vol sets the rent. Divide implied vol by the square root of 252, which is about 16, and you get the **daily breakeven move**. At 16 vol that is roughly 1 percent in the underlying. Move more than that and gamma outearns theta. Move less and you bled. This turns any quote into a testable claim: will this index realistically move more than 1 percent a day over the life of the trade? Quote it in points, not vol, and the trade becomes a bet you can price.",
+      "depth": "The approximation holds for small moves and ignores discrete hedging, vol-of-vol, and skew. Daily P&L is about half gamma times S squared times the difference between the squared realized return and the squared breakeven return. Variance pays, not vol, so one large move can cover many quiet days.",
+      "id": "burrow-0621",
+      "date": "2026-11-30"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "UK court: model weights are not infringing copies of training images.",
+      "body": "In Getty Images v. Stability AI (High Court, England, November 2025), the court rejected the secondary infringement claim. The reasoning: Stable Diffusion's weights **do not store or reproduce the images**, so the model is not an \"infringing copy\" imported into the UK. Getty had earlier dropped its primary training claims, reportedly because the training happened outside the UK. Only narrow trademark findings tied to watermark outputs succeeded. For practitioners, the lesson is jurisdictional: where training physically occurs may decide whether a claim exists at all, and a US fair use win or loss says little about a UK model distribution theory.",
+      "depth": "Check how the pleading is framed before citing it as a training-data holding. The UK ruling turned on the statutory meaning of \"article\" and \"copy\" in a distribution theory, and the court's reasoning is narrower than headlines suggested. An appeal was reported as possible.",
+      "id": "burrow-0622",
+      "date": "2026-11-30"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Time blindness is fixed by making elapsed time visible.",
+      "body": "If your internal sense of elapsed time is unreliable, stop consulting it. Replace it with an external signal that shows time as a shrinking quantity, not a number you must interpret. A visual countdown that depletes an area, such as a Time Timer style dial, works because **remaining time becomes perceptible** without any mental arithmetic. Pair it with checkpoints: at task start, set a timer for the first third, and at the beep ask one question, am I where I should be? The device does the monitoring that your own clock will not do. Digital clocks that show only the current time add nothing, since they still require you to calculate the gap.",
+      "depth": "This targets a mechanism, impaired temporal processing and weak self-monitoring, and not motivation. Pair it with the estimate log: record the planned versus actual duration so the external clock also calibrates your forecasts over weeks.",
+      "id": "burrow-0623",
+      "date": "2026-11-30"
+    },
+    {
+      "topic": "story-craft",
+      "topicLabel": "Story Craft",
+      "type": "practice",
+      "hook": "Show the bomb under the table, then let them talk.",
+      "body": "Hitchcock's rule, as he described it to Truffaut: if a bomb explodes under a table during a dull conversation, the audience gets fifteen seconds of surprise. If the audience **knows the bomb is there**, the same dull conversation becomes the whole scene, because every line now carries dread. For audio fiction, this is a cheap tool. Plant the threat in sound before the characters can hear it: a ticking, a door latch, a second set of footsteps. Then let the dialogue run on something mundane. Information held by the listener and withheld from the characters creates tension that costs you no extra plot.",
+      "depth": "Use surprise only when the reveal reframes what came before. Otherwise default to suspense. One practical test: for any twist, ask whether the scene before it would have been better if the listener had known.",
+      "id": "burrow-0624",
+      "date": "2026-11-30"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "callback",
+      "hook": "Recall it: which value do you pick from a parameter sweep?",
+      "body": "Think of a sweep over a lookback length. Performance is plotted for every value, and one spike towers over its neighbors. Which do you pick, and what does the shape of the surface tell you? Here is the answer: **choose the center of the widest plateau**, where neighbors perform about the same. A spike is noise that lined up with your sample. Accept a slightly lower headline number, and treat the peak as an upward-biased estimate of what you will earn. If no plateau exists, you have no signal.",
+      "depth": "It matters again whenever you tune anything on a single history, including stops, deltas, and DTE choices in options structures. Re-plot the neighborhood before you trust any optimum, and check that the plateau survives in a different regime.",
+      "id": "burrow-0625",
+      "date": "2026-11-30"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "Concrete move: during titration, test flexibility, not output. Note whether you can drop a task when the calendar says to, and hold three items in mind without writing them down. Bring those observations to your prescriber. Dose decisions are theirs; the data is yours to collect.",
       "id": "burrow-0510",
       "date": "2026-11-07"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Pin risk is a weekend gap you chose to hold.",
-      "body": "When a short equity option expires with the stock sitting at your strike, you cannot know whether you will be assigned. Holders can decide on exercise after the closing bell, so the answer arrives after the market has shut. If you guess wrong, you walk into Monday with **a stock position you never intended**, plus whatever news landed over the weekend. Hedging on Friday against an assignment that may not come leaves you either naked or doubly long. The cleanest fix is mechanical: close or roll any short strike within a hair of the close before expiration day ends, and pay the spread to avoid the coin flip.",
-      "depth": "Cash-settled index options sidestep this, since there is no stock to be delivered. The risk is concentrated in single names and ETFs. Positions that look flat on paper at 4pm can be exposed through the weekend, which is why the cost of closing is usually cheaper than it feels.",
-      "id": "burrow-0501",
-      "date": "2026-11-06"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "mechanism",
-      "hook": "Autocorrelated returns make an annualized Sharpe lie.",
-      "body": "The standard move is multiplying a monthly Sharpe by the square root of 12. That formula assumes returns are independent month to month. If your strategy has positive autocorrelation, as with **smoothed marks, stale prices, or short-option books that bleed slowly**, the true annual volatility is higher than the naive scaling implies, so the annualized Sharpe is overstated. Andrew Lo's 2002 paper on the topic reported overstatement of up to roughly 65% for some hedge fund return series. Before trusting any annualized Sharpe, compute the first-order autocorrelation of your returns. If it is meaningfully positive, rescale using the actual annual-horizon variance.",
-      "depth": "Illiquid assets and strategies priced from stale quotes are the usual culprits. A quick check: compare the Sharpe computed on monthly returns with one computed on non-overlapping annual returns. A big gap points to serial correlation hiding in the data.",
-      "id": "burrow-0502",
-      "date": "2026-11-06"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Calibrate time with your own ratio, not effort.",
-      "body": "Time estimation is a documented weak point in ADHD, and research reports larger errors in judging and reproducing durations than in controls. Willpower does not fix an internal clock, so replace the clock with data. For ten tasks, write the estimate before starting, then log the actual time. Divide actual by estimate for each task and take the median. That is **your personal multiplier**. If it comes out at 2.0, every future estimate gets doubled before it goes on the calendar. The move is the same one Kahneman prescribed for planning fallacy: stop consulting your inside view and consult your own reference class.",
-      "depth": "Track by task type, since your multiplier for email may differ from the one for drafting. Review the ratio monthly. A shifting multiplier during titration is useful information to bring to the prescriber, because it is an observed number rather than a feeling.",
-      "id": "burrow-0503",
-      "date": "2026-11-06"
-    },
-    {
-      "topic": "ai-orchestration",
-      "topicLabel": "AI Systems",
-      "type": "insight",
-      "hook": "Give subagents the question, not the conversation.",
-      "body": "Forwarding a full parent context to a subagent feels safe, but it defeats the reason to spawn one. The parent's context window is the scarce resource, and a subagent exists to **spend its own context so the parent does not have to**. Hand it a brief instead: the goal, constraints, what done looks like, and the output format. Require a compact return, such as findings with file paths, not a transcript of the search. A good test: if you could not hand this brief to a contractor with no access to your chat, the subagent will also guess at what you meant.",
-      "depth": "Failure mode on the return side: a subagent that reports confident conclusions without evidence forces the parent to either trust blindly or redo the work. Ask for citations to specific locations so verification costs seconds.",
-      "id": "burrow-0504",
-      "date": "2026-11-06"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "callback",
-      "hook": "Recall it: why did Midler's voice claim dodge copyright preemption?",
-      "body": "Think about what preemption actually requires before you answer. The Copyright Act only preempts state claims that fall within the subject matter of copyright. Bette Midler's sound-alike case in the Ninth Circuit, decided in 1988, turned on exactly that: **a voice is not a copyrightable work**, so her state-law claim was never inside the preemption zone. Waits v. Frito-Lay followed in 1992. The very thing that denies a voice copyright protection is what leaves it open to state right-of-publicity and misappropriation theories.",
-      "depth": "It matters again because synthetic-voice claims are routinely framed as copyright problems when the stronger theory is often state publicity law. The preemption defense is weakest precisely where the identity, not a recording, is the thing taken.",
-      "id": "burrow-0505",
-      "date": "2026-11-06"
     }
   ]
 }
