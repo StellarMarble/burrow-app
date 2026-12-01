@@ -1,6 +1,56 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Selling index vol pays because hedgers overpay for crash insurance.",
+      "body": "Index implied volatility has historically exceeded subsequently realized volatility by roughly 3 to 4 vol points on average, which is why systematic short vol looks so good in a backtest. The source is demand, not error: pensions and hedgers pay up for **crash insurance priced above its actuarial cost**. That premium is compensation for bearing jump risk. It arrives in small daily installments, punctuated by rare and brutal repayments. The average hides the shape. Your Sharpe is real only if your sizing survives the one month that hands back years of premium.",
+      "depth": "The premium is usually larger in index options than in single stocks. Size so a February 2018 or March 2020 style month is survivable at today's leverage, not at the leverage your average month suggests.",
+      "id": "burrow-0626",
+      "date": "2026-12-01"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "AB 2602 protects only talent who signed without counsel or a union.",
+      "body": "California's AB 2602, effective January 1, 2025, makes a digital-replica clause unenforceable only when three things coincide: it lets a replica stand in for work the performer would otherwise do in person, it lacks a **reasonably specific description of intended uses**, and the performer had no lawyer or union representation. Practitioners often read it as a ban on vague grants. It is not. A vague grant negotiated by counsel, or covered by a collective bargaining agreement, survives. The statute polices the process as much as the language.",
+      "depth": "Practical consequence: for the performer's side, the lawyer's presence is what removes the statute's protection, so draft specificity anyway. For the studio side, 'all media, all technologies' boilerplate is only safe with documented representation.",
+      "id": "burrow-0627",
+      "date": "2026-12-01"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "mechanism",
+      "hook": "Lisdexamfetamine does nothing until your red blood cells activate it.",
+      "body": "Lisdexamfetamine is a prodrug: inert until enzymes in **red blood cells** cleave off the lysine and release dextroamphetamine. That conversion is rate-limited, so onset is slower than immediate-release amphetamine, with peak levels reported around 3 to 4 hours and effects lasting roughly 12 hours. The move: do not grade a dose by how the first hour feels, and place your first demanding block in hours two to four. Mid-titration, keep a simple log of time taken and time you noticed the effect.",
+      "depth": "Conversion happens in blood, not the gut or liver, so it is largely independent of gastric pH. Individual pharmacokinetics still vary, so bring the log to your prescriber rather than adjusting doses yourself.",
+      "id": "burrow-0628",
+      "date": "2026-12-01"
+    },
+    {
+      "topic": "kid-development",
+      "topicLabel": "Little Humans",
+      "type": "insight",
+      "hook": "Conversational turns beat word counts in predicting toddler language.",
+      "body": "Hart and Risley's famous 30-million-word gap came from 42 families, and later work has struggled to reproduce a gap that large. What holds up better is **conversational turns**. In a 2018 study of children aged 4 to 6, Romeo and colleagues found that back-and-forth exchanges predicted language scores and activation in Broca's area, independent of socioeconomic status and of raw adult word count. The move is simple: say something, then wait for any response, even a babble, and answer it. Count volleys, not words.",
+      "depth": "The study is correlational with a small sample, so treat it as direction, not dose. It does shift the target from talking at a child to talking with one, which costs nothing and fits ordinary routines like bath and car time.",
+      "id": "burrow-0629",
+      "date": "2026-12-01"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "practice",
+      "hook": "Make three equivalent offers at once to learn their priorities.",
+      "body": "Instead of one offer, send three that you value equally but that differ in price, term, and risk allocation, such as a higher advance with a shorter option period versus a lower advance with a bigger bonus. Their choice reveals which issue they care about most, and turns a positional fight into **a preference-revealing game**. Research by Medvec and Galinsky reported that multiple equivalent simultaneous offers raised counterpart satisfaction without costing the offerer. The catch is that equivalence must hold under your own valuation, or you have just offered your worst version.",
+      "depth": "Build the three packages from your own trade-off table before the call. If they pick the package you secretly like least, your equivalence math was wrong, and that is worth knowing before signing.",
+      "id": "burrow-0630",
+      "date": "2026-12-01"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "The same structure recurs in streaming-era bargaining: a new exhibition window is monetized by converting backlog claims into fund contributions, with per-use payments applying only to future work. When reading any new residual formula, ask which cohort got the cash and which got the fund.",
       "id": "burrow-0515",
       "date": "2026-11-08"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Your delta-hedged P&L depends on realized minus implied variance.",
-      "body": "A delta-hedged long option earns roughly **half gamma times spot squared times the gap between realized and implied variance**, per unit of time. Direction drops out. What remains is a bet on squared moves, weighted by dollar gamma. Dollar gamma peaks at the money and near expiry, so the same vol miss pays far more there than in a wing. That is how you can be right that vol is cheap and still lose: the variance arrived while spot sat far from your strike, where your gamma was small.",
-      "depth": "The formula holds per period when the option is valued at its implied vol, which is why implied vol is your breakeven, not your forecast. The result is path-dependent. Two paths with identical realized vol can produce different P&L depending on where spot spent its time relative to the strike.",
-      "id": "burrow-0506",
-      "date": "2026-11-07"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "practice",
-      "hook": "Trade the plateau of your parameter sweep, not its peak.",
-      "body": "A parameter sweep gives you a surface. **Choose the center of the broad plateau**, not the highest cell. If a 20-day lookback shows a Sharpe of 1.4 but 18 and 22 days show 0.6, you have not found an edge. You have found noise that happened to line up. A real effect degrades smoothly as you nudge its inputs, because the underlying behavior does not care about your exact number. The peak is also where selection bias is largest, since you picked the maximum of many noisy draws. The plateau is the part of the surface you can still believe out of sample.",
-      "depth": "Practical check: plot the metric across each parameter pair and look for a wide, flat region. Then size the live position off the plateau's average, not its best cell. If no plateau exists anywhere on the surface, the strategy is the problem, not the parameter.",
-      "id": "burrow-0507",
-      "date": "2026-11-07"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "mechanism",
-      "hook": "Ninety-five percent confidence, right 70% of the time, loses to 50/50.",
-      "body": "Brier score is squared error: forecast minus outcome, squared, where the outcome is 0 or 1. A constant 50% forecast scores 0.25 every time. Now take a forecaster who says 95% on everything and is right only 70% of the time. Expected score: 0.7 x 0.0025 plus 0.3 x 0.9025, about 0.27. **Overconfidence at that level is worse than a coin flip.** The quadratic penalty means a confident miss costs about 0.90, while a confident hit saves at most 0.25 versus a coin flip. The asymmetry punishes the wrong kind of conviction.",
-      "depth": "Lower is better. This is why proper scoring rules matter: they make honest probabilities the best strategy. The practical move is to track your hit rate at each confidence level and shade your stated numbers toward it before you act.",
-      "id": "burrow-0508",
-      "date": "2026-11-07"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "Fin-syn rules made networks rent shows they were forbidden to own.",
-      "body": "The FCC's financial interest and syndication rules, adopted in 1970 and effective in 1971, barred the three networks from taking syndication rights or equity in shows produced by outsiders, and from domestic syndication themselves. So **studios kept the back end** while networks held only a license window. That produced deficit financing: studios licensed episodes below cost, then recouped in syndication. The rules were largely relaxed in 1993 and then phased out by 1995. Networks promptly bought or built studios. Streaming platforms are now doing the same thing at larger scale.",
-      "depth": "Notice the rhyme with the Paramount decrees: both rules separated distribution from production, and both vanished when a new distribution technology made the old structure look quaint. The back end is where the leverage always was, and it is why talent deals still fight over ownership.",
-      "id": "burrow-0509",
-      "date": "2026-11-07"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "mechanism",
-      "hook": "More stimulant is not more focus; the dose-response is an inverted U.",
-      "body": "Prefrontal working memory depends on catecholamine signaling being in a middle range. Too little norepinephrine and dopamine impairs it, and too much impairs it as well. Preclinical work from Arnsten and colleagues describes this as an inverted U. Mid-titration, the practical implication is that **more drug can feel like focus while working memory actually degrades**. Overshoot tends to look like tunnel vision on the wrong task, difficulty switching away, jitter, or flattened affect, rather than a dramatic high.",
-      "depth": "Concrete move: during titration, test flexibility, not output. Note whether you can drop a task when the calendar says to, and hold three items in mind without writing them down. Bring those observations to your prescriber. Dose decisions are theirs; the data is yours to collect.",
-      "id": "burrow-0510",
-      "date": "2026-11-07"
     }
   ]
 }
