@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Theta and gamma are the same bet, priced at implied variance.",
+      "body": "For a delta-hedged option, the Black-Scholes equation collapses to one identity: theta plus half of sigma squared times spot squared times gamma roughly equals zero, since the hedged position earns only carry. So theta is about minus one half of implied variance times S squared times gamma. **Theta is the rent gamma pays**, set at implied vol. Your daily gamma-scalping P&L is then about half of dollar gamma times the gap between realized and implied variance for that day. Realize more than implied and you collect. Realize less and the rent bleeds you. Theta is not a separate cost. It is the breakeven written in dollars.",
+      "depth": "Dollar gamma, S squared times gamma, is what weights each day's squared return. So the path matters, not just the total variance. A quiet drift away from your strike can leave you with the same realized vol as a pinned path but far less gamma P&L, because the gamma was in the wrong place when the moves happened.",
+      "id": "burrow-0631",
+      "date": "2026-12-02"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Disney's Midjourney suit targets outputs, not training.",
+      "body": "When Disney and Universal sued Midjourney in federal court in June 2025, the complaint leaned on what the service produces: images of recognizable characters on demand, shown as examples. That sidesteps the hardest fair use fight over ingestion. A character reproduced in an output is a familiar infringement question, and the studios also plead secondary liability for the platform. **The exposure moves from the training set to the prompt box.** Practitioners advising AI vendors should treat output filtering for protected characters as a core legal control, not a product nicety.",
+      "depth": "Studios own recognizable characters outright, so they can plead output copying without proving anything about training data. Whether guardrails help or hurt is unsettled. Having a filter shows the vendor could control outputs, which a plaintiff may cite on knowledge and control. Draft vendor reps with that in mind.",
+      "id": "burrow-0632",
+      "date": "2026-12-02"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "mechanism",
+      "hook": "A perfectly calibrated forecaster can still score badly.",
+      "body": "Suppose an event happens 30 percent of the time and you forecast 30 percent on every question. You are perfectly calibrated. Your Brier score is 0.21, the score of a forecaster who knows nothing beyond the base rate. The Murphy decomposition shows why: Brier equals reliability minus resolution plus uncertainty. **Calibration only fixes reliability; resolution is the skill.** Resolution measures how far your forecasts separate cases that happen from cases that do not. A forecaster who says 90 percent and 10 percent and is right in proportion beats you decisively.",
+      "depth": "Track both when you log forecasts. Bucket your predictions, compare stated probability to actual frequency for calibration, then check whether your buckets spread away from the base rate. If every forecast sits near 50 or near the base rate, you are hedging, not forecasting.",
+      "id": "burrow-0633",
+      "date": "2026-12-02"
+    },
+    {
+      "topic": "ai-orchestration",
+      "topicLabel": "AI Systems",
+      "type": "insight",
+      "hook": "Agent reliability is pass-to-the-k, not pass-at-k.",
+      "body": "Pass-at-k asks whether an agent succeeds at least once in k tries, which suits code sampling with a verifier. A customer-facing agent needs the opposite: success on every attempt. If trials are independent and per-task success is 90 percent, pass-to-the-k is 0.9 to the k. Over eight runs of the same task that falls to roughly 43 percent. **Production reliability is the all-trials metric.** Tau-bench popularized reporting it for tool-using agents. Run each eval case several times and report the consistent-pass rate, not the best run.",
+      "depth": "Independence is generous, since failures cluster on specific inputs, so real pass-to-the-k can be better or worse than the formula. The practical move is to repeat each case five to ten times, then treat cases that flip between pass and fail as your highest-value bugs. They are usually ambiguous instructions or fragile tool outputs.",
+      "id": "burrow-0634",
+      "date": "2026-12-02"
+    },
+    {
+      "topic": "market-history",
+      "topicLabel": "Market History",
+      "type": "callback",
+      "hook": "Recall it: what actually killed the Hunts' silver squeeze?",
+      "body": "Think about 1980. Silver had run from roughly $6 to about $50, and the Hunts held enormous long positions. Price did not break them first. Pause and name the lever. The answer: **COMEX changed the rules**, restricting new long positions and raising margins until it was effectively liquidation only. On March 27, 1980, Silver Thursday, silver fell to roughly $11 and the Hunts could not meet margin calls. The venue rewrote terms for the one side that could not exit.",
+      "depth": "It matters again for any crowded, levered position: your counterparty includes the exchange and clearinghouse. Margin and position-limit rules are a hidden short option held by the venue, and it tends to be exercised exactly when you are most exposed.",
+      "id": "burrow-0635",
+      "date": "2026-12-02"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "Lesson for sizing: a short-tail position has to survive a move larger than anything in your sample, and survive it before the recovery. The sample's worst day is a floor on the risk, not a ceiling.",
       "id": "burrow-0520",
       "date": "2026-11-09"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "callback",
-      "hook": "Recall it: why does doubling order size not double impact cost?",
-      "body": "Think of the square-root law before you read on. Impact scales with volatility times the square root of size over daily volume. So doubling your size multiplies cost by the square root of two, about 1.41, an increase of roughly 41 percent. Cost per share rises more slowly than size, but total cost still grows, and your edge per share does not. Eventually marginal impact meets marginal alpha. That point is your **capacity ceiling**, and a fixed one-lot backtest never shows it.",
-      "depth": "Before trusting a Sharpe, ask what size it was earned at. Rerun the backtest with fills penalized by a square-root impact term at two, five and ten times your size. The size where the net edge hits zero is the real capacity of the strategy.",
-      "id": "burrow-0511",
-      "date": "2026-11-08"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Your calendar spread trades forward variance, not just theta.",
-      "body": "Selling the front month and buying the back at the same strike looks like a theta harvest. The cleaner view: total variance is additive in time, so the market implies a **forward variance** between the two expiries, equal to (back vol squared times back time, minus front vol squared times front time) divided by the time gap. You are long that forward window and short the near one. If front IV is bid for an event, the forward vol embedded in your spread is low, and the trade is cheap. If the term structure is inverted, you are paying for a window the market already fears.",
-      "depth": "Practical check: compute the forward vol before entering. Compare it to your estimate of realized vol for that window, not to either leg's quoted IV. After an event, the front leg's IV collapses far more than the back's, which is why earnings calendars are really forward-vol trades.",
-      "id": "burrow-0512",
-      "date": "2026-11-08"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "mechanism",
-      "hook": "Imagine the deal already failed; you will find more reasons.",
-      "body": "Gary Klein's pre-mortem rests on a 1989 study by Mitchell, Russo and Pennington. Subjects who imagined an event had already happened generated reasons for it with roughly 30 percent more accuracy and detail than those asked what might happen. The mechanism is **prospective hindsight**: certainty about the outcome shifts the brain from judging plausibility to explaining a fact. The group also loses the social cost of being the doubter, because failure is assumed, not predicted. Run it before signing, not after the post-mortem.",
-      "depth": "Write the failure in the past tense, privately and silently, for two minutes before any discussion. Pooling the lists afterward avoids the anchoring that a first speaker creates. Then rank causes by how cheaply you could still prevent them.",
-      "id": "burrow-0513",
-      "date": "2026-11-08"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Delay discounting means a deadline next week doesn't exist yet.",
-      "body": "Reward value falls hyperbolically with delay, and meta-analyses find that the curve is steeper in ADHD. A deadline seven days out is heavily discounted, so it exerts almost no pull today, while the cost of starting is immediate. The move is not more willpower. **Shorten the delay**: convert the distant deadline into a chain of near ones, each with an outside witness. Send a draft of section one to someone by 4pm today. Book a 20-minute review for tomorrow morning. Consequence now beats consequence later.",
-      "depth": "Medication shifts the curve for some people but does not remove it. Checkpoints should be small, dated, and visible to another person, since a private promise has no one to discount against. Judge each by whether it changes what you do in the next two hours.",
-      "id": "burrow-0514",
-      "date": "2026-11-08"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "SAG's 1960 strike traded past residuals for a pension fund.",
-      "body": "In 1960 the Screen Actors Guild, led by Ronald Reagan, struck over payment when films were released to television. The studios argued that pre-1960 pictures had been made under contracts that did not reserve those rights. The settlement gave actors no residuals on that backlog. Instead, the studios paid a lump sum, reported at roughly 2.25 million dollars, into the guild's **pension and welfare fund**. Residuals applied only to later films. The guild chose a durable institution over a one-time payout to individuals.",
-      "depth": "The same structure recurs in streaming-era bargaining: a new exhibition window is monetized by converting backlog claims into fund contributions, with per-use payments applying only to future work. When reading any new residual formula, ask which cohort got the cash and which got the fund.",
-      "id": "burrow-0515",
-      "date": "2026-11-08"
     }
   ]
 }
