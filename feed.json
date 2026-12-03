@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "A straddle is priced at 0.8 standard deviations, not one.",
+      "body": "An at-the-money straddle costs roughly **0.8 times the one-sigma move**. The expected absolute value of a normal variable is about 0.8 sigma, not 1. So price is approximately 0.8 x spot x implied vol x square root of time. A 30-day straddle at 20 percent vol on a 100 stock is roughly 4.6. Divide the straddle price by spot and you read the market's expected absolute move directly. You are not buying a one-sigma move. You are buying the average size of the move, whichever direction it goes.",
+      "depth": "The constant is the square root of 2/pi, about 0.798, and it assumes near-zero drift and rates. A fair-priced straddle finishes in the money past its premium only about 42 percent of the time. The win rate is low and the right tail pays for it. That is why a seller's win rate says nothing about edge.",
+      "id": "burrow-0636",
+      "date": "2026-12-03"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "practice",
+      "hook": "Options backtests filled at mid are measuring the spread, not edge.",
+      "body": "Most historical options data gives you a bid and an ask, and most backtests quietly fill at the mid. On short-dated, out-of-the-money contracts the spread can be a large share of the premium. A strategy that shows 2 percent edge per trade at mid can **pay that edge to the market maker on entry and again on exit**. The more legs you trade, the more spreads you cross. A four-leg condor crosses four. Your backtest is not wrong about direction. It is wrong about who keeps the money.",
+      "depth": "Haircut test: refill every trade at 25 percent, then 50 percent, of the way from mid to the worse side. If the edge dies at 25 percent, it was never edge. Also check whether quotes were stale or crossed at the moment you assume a fill. Closing prices are often last-trade, not executable.",
+      "id": "burrow-0637",
+      "date": "2026-12-03"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "AB 1836's free-speech carve-out turns on audience deception.",
+      "body": "California's AB 1836 covers digital replicas of deceased performers. Practitioners often read its expressive-work exemption as a broad safe harbor for audiovisual works. It is narrower. As enacted, the exemption for works like films, books, and documentaries does not hold if the replica is used so that **the audience is led to believe the performance was authentic**. So the test is not the genre of the work. It is whether the viewer is deceived about who performed. A clearly flagged tribute is a different risk than a seamless cameo that reads as archival footage.",
+      "depth": "Practical move: build the disclosure into the production record before delivery, not after a demand letter. Check the current statutory text and any amendments before relying on this. It is the sort of provision where the carve-out language decides the claim.",
+      "id": "burrow-0638",
+      "date": "2026-12-03"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "End every work session by writing the exact next action.",
+      "body": "Working memory holds the state of a task: where you were, what comes next, why. In ADHD that store is weaker and interruptions wipe it. Restarting then means rebuilding context, and that rebuild is itself the activation barrier. The fix is to **externalize the task state before you stop**. Write one physical next action, specific enough to do without thinking. Not 'work on contract' but 'open the Schedule B redline, fix the definition of Net Proceeds in 3.2'. You return to a cue, not a blank page, and the cost of starting drops.",
+      "depth": "Do it even when you stop mid-flow, which is when it feels least necessary. Keep it in one fixed place, such as the top of the document or one running note, so you never hunt for it. This works with, not against, a medication window: you spend peak hours working, not reloading.",
+      "id": "burrow-0639",
+      "date": "2026-12-03"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "mechanism",
+      "hook": "Counter their anchor by studying your own walk-away point.",
+      "body": "The standard advice against an aggressive first offer is to ignore it or counter-anchor. Research on anchoring in negotiation points somewhere else. Galinsky and Mussweiler reported in 2001 that negotiators who **focus on their own reservation price and target** before and during the exchange are far less pulled by the other side's anchor. The mechanism is attention. An anchor works because you build the case for why it might be reasonable. Attending to your own alternatives gives your mind a competing reference point.",
+      "depth": "Practical move: before the call, write your BATNA, your walk-away number, and the target in one line each, and reread them right after you hear their opening. Do not argue with their number first. The effect was shown in lab negotiations, so treat the size as indicative, not guaranteed.",
+      "id": "burrow-0640",
+      "date": "2026-12-03"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "It matters again in any competitive bid where everyone reads the same noisy signals, like a hot package or spec script. Winning is itself information: it tells you that you were the most optimistic person in the room. Condition your bid on having won before you submit it.",
       "id": "burrow-0525",
       "date": "2026-11-10"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Under skew, Black-Scholes delta over-hedges your index option.",
-      "body": "Black-Scholes delta assumes volatility stays put when spot moves. In equity index markets it doesn't: spot falls, implied vol rises, and your option reprices on both. The true hedge ratio is delta plus vega times the expected vol change per unit of spot. For index options that second term is negative, so the **minimum-variance delta is smaller than the Black-Scholes delta**. Hull and White reported this empirically for S&P options. Hedge with the textbook number and you carry more hedge than the risk needs. The excess shows up as P&L noise that you will be tempted to blame on gamma.",
-      "depth": "The size of the correction depends on whether the surface behaves sticky-strike or sticky-delta, which is a regime question. In markets with inverse skew, such as some commodities, vol tends to rise with spot and the adjustment flips sign.",
-      "id": "burrow-0516",
-      "date": "2026-11-09"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "frontier",
-      "hook": "Training was fair use; the pirated library was the liability.",
-      "body": "In Bartz v. Anthropic, Judge Alsup held in June 2025 that training on purchased books was **fair use, but building a permanent library from pirate sites was not**. That split is what practitioners keep flattening into 'AI training is legal.' The case then settled for a reported $1.5 billion, roughly $3,000 per work across about 500,000 books. The exposure was driven by how the data was acquired, not by what the model learned from it. Diligence on a training set is now a provenance question first and a transformation question second.",
-      "depth": "Kadrey v. Meta, decided days later by Judge Chhabria, also favored the defendant, but on a thin record. He signaled that market dilution of the authors' works could defeat fair use with better evidence. Neither ruling binds the other.",
-      "id": "burrow-0517",
-      "date": "2026-11-09"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "mechanism",
-      "hook": "Average your forecasters, then push the average toward the extremes.",
-      "body": "Each forecaster holds a different slice of the evidence. A plain average blends their probabilities toward the middle, as if everyone had the same weak information. If their errors are partly independent, the pooled evidence is stronger than any single view, so the **simple mean is systematically underconfident**. Extremizing means pushing the aggregate away from 50% by a tuned factor. The Good Judgment Project found this improved accuracy over the raw mean in its tournament data. The more diverse and independent the forecasters, the more extremizing helps.",
-      "depth": "The caveat is correlated sources. If everyone read the same headline, there is no independent information to compound, and extremizing just amplifies a shared error. Tune the factor out of sample, never in sample.",
-      "id": "burrow-0518",
-      "date": "2026-11-09"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Write the if-then trigger; it offloads initiation from willpower to cue.",
-      "body": "Task initiation is where the activation threshold bites. 'I will start the brief today' leaves the start to in-the-moment effort. An implementation intention fixes the trigger in advance: **'If I close the laptop at lunch, then I open the brief and write one line.'** The cue, not a decision, launches the behavior. Gollwitzer and Sheeran's meta-analysis reported a medium-to-large effect on goal attainment. Gawrilow and Gollwitzer also reported benefits for children with ADHD on tasks that depend on inhibition. The trigger must be a concrete event you already hit, and the action must be tiny.",
-      "depth": "Write the plan once, somewhere you will see it at the cue. Stack no more than two or three. Vague triggers like 'when I have time' fail because nothing in the environment fires them.",
-      "id": "burrow-0519",
-      "date": "2026-11-09"
-    },
-    {
-      "topic": "market-history",
-      "topicLabel": "Market History",
-      "type": "history",
-      "hook": "Niederhoffer's 1997 wipeout came from selling puts the past called safe.",
-      "body": "On Monday, October 27, 1997, the S&P 500 fell roughly 7% on the Asian crisis, and trading was halted by circuit breakers. Victor Niederhoffer had sold large amounts of deep out-of-the-money S&P puts, which looked like free premium across his sample history. His funds were reported wiped out as the margin calls hit. The market rebounded the next day. That rebound was worth nothing to him, because **margin calls end the game before mean reversion pays**. His strikes were reasonable against the data he had. The loss came from the leverage behind them.",
-      "depth": "Lesson for sizing: a short-tail position has to survive a move larger than anything in your sample, and survive it before the recovery. The sample's worst day is a floor on the risk, not a ceiling.",
-      "id": "burrow-0520",
-      "date": "2026-11-09"
     }
   ]
 }
