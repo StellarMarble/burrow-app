@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "callback",
+      "hook": "Recall it: at what multiple of Kelly does your edge vanish?",
+      "body": "Picture log growth as a parabola in bet size f, with a linear edge term and a quadratic variance penalty. Kelly sits at the peak. Now ask where the curve comes back down to the risk-free line. The penalty grows with f squared while the edge grows only with f, so the two cancel at exactly **twice Kelly**. Growth equals the risk-free rate, but you carry four times the variance of Kelly sizing. Half Kelly keeps roughly 75 percent of the growth with a quarter of the variance.",
+      "depth": "This matters because your Kelly estimate is noisy. If your edge estimate is too high by 2x, you are already at the zero-growth point without knowing it. Short-vol books drift there quietly, since the edge looks stable until the regime flips. Size to the fraction of Kelly you can defend, not the full number.",
+      "id": "burrow-0641",
+      "date": "2026-12-04"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Market dilution is the fair use argument judges keep inviting.",
+      "body": "In June 2025, Judge Chhabria granted Meta summary judgment in Kadrey v. Meta, but only because the authors failed to build a record. He wrote that in many circumstances, training on copied books to produce a flood of competing works would not be fair use. That theory is **market dilution**. Two days earlier in the same district, Judge Alsup in Bartz v. Anthropic had treated training as akin to teaching schoolchildren to write. Two judges, one courthouse, opposite framing of harm. Plaintiffs now need evidence of indirect substitution, not just proof of copying.",
+      "depth": "Both are district court rulings and neither binds the other. The practical gap is evidentiary: dilution needs market data on the volume and price effects of AI-generated competitors in the plaintiff's category. If a client asks whether training is safe, the honest answer now depends on what the plaintiffs can prove about the market.",
+      "id": "burrow-0642",
+      "date": "2026-12-04"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Pay yourself at delay zero; ADHD discounts the future more steeply.",
+      "body": "Delay discounting follows a hyperbolic curve, V = A / (1 + kD), and meta-analyses report a steeper k in ADHD than in controls. Because the curve is hyperbolic, the gap between now and ten minutes from now outweighs the gap between two weeks and three. A deliverable that pays off next month therefore competes poorly against anything immediate. The move is to **attach a small reward at delay zero** to the task: the good coffee, the walk, or the episode only after the filing is sent. Do not rely on the distant payoff to carry the work.",
+      "depth": "The reward must be contingent and immediate, not scheduled for the evening. Pair it with a visible start trigger, such as a timer, so the reward is earned at a defined point. Otherwise it quietly becomes a free break that you take before starting.",
+      "id": "burrow-0643",
+      "date": "2026-12-04"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "mechanism",
+      "hook": "A short-vol backtest's Sharpe hides its negative skew.",
+      "body": "Sharpe uses only the mean and standard deviation, so it cannot see the tail. A premium-selling strategy collects many small wins and rare large losses, and over a calm sample its Sharpe can look excellent. Bailey and Lopez de Prado's probabilistic Sharpe ratio fixes the standard error for skewness and kurtosis. With positive Sharpe and **negative skew, the error widens**, so the same point estimate carries less confidence. Run it on any short-vol curve before trusting the number.",
+      "depth": "The standard error scales with sqrt((1 - skew x SR + (kurtosis - 1)/4 x SR^2) / (n - 1)). Skew enters with a minus sign, so negative skew raises it. Fat tails add to it through the kurtosis term. A short sample that missed a crash is the worst case for both.",
+      "id": "burrow-0644",
+      "date": "2026-12-04"
+    },
+    {
+      "topic": "story-craft",
+      "topicLabel": "Story Craft",
+      "type": "practice",
+      "hook": "Enter the scene late and leave before it resolves.",
+      "body": "Scenes die of throat-clearing. Greetings, travel, and scene-setting cost a listener real attention, and in audio they cannot skim past them. Start where the **pressure is already on**: the argument at its second sentence, the diagnosis already delivered. Then cut out on the turn, the line that changes what the characters want, and let the next scene pay it off. The listener fills the gap, and that gap is where tension lives.",
+      "depth": "A test for any draft: delete the first and last lines of the scene and reread. If nothing is lost, repeat. Stop when removing a line removes information the listener needs.",
+      "id": "burrow-0645",
+      "date": "2026-12-04"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "The lesson for any convergence or short-vol book: being right eventually is not a risk limit. Size to the worst mark-to-market path your funding can survive, not the expected end state. Same shape as XIV, where the forced buying was structural.",
       "id": "burrow-0530",
       "date": "2026-11-11"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Theta is gamma's rent, set by implied volatility.",
-      "body": "For a delta-hedged long option, theta and gamma are two sides of one trade. Under Black-Scholes, theta is roughly minus half of implied variance times spot squared times gamma. Your daily decay equals the gamma P&L you earn if the underlying moves exactly **one implied-vol daily move**, which is about sigma divided by the square root of 252, times spot. Move less and you bleed. Move more and you profit. A theta-positive book is therefore a short-gamma bet that realized vol finishes below implied, and quoting theta alone hides the real exposure.",
-      "depth": "The identity ignores rates and dividends and assumes constant vol, so it holds best near the money. Away from the money, gamma and theta both fall and vega becomes the dominant risk. Check the break-even move before sizing: a 16 vol implies roughly 1% per day.",
-      "id": "burrow-0521",
-      "date": "2026-11-10"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "frontier",
-      "hook": "Ross lost on fair use because it competed, not because it trained.",
-      "body": "In February 2025, Judge Bibas held in Thomson Reuters v. Ross that copying Westlaw headnotes to train a legal search tool was not fair use. The reasoning leaned on the fourth factor: Ross was building a **direct market substitute** for Westlaw. He also stressed that the tool was not generative. Practitioners who cite the Bartz and Kadrey rulings as proof that training is fair use skip this split. Courts are asking what the output does to the plaintiff's market, not merely whether the input was copied. The ruling was reported to be on interlocutory appeal to the Third Circuit.",
-      "depth": "In Kadrey (June 2025), Judge Chhabria said market dilution could be a winning theory for a plaintiff with the right evidence. That is Ross's market-substitution logic applied to generative output. Check the Third Circuit docket before relying on either side, because the appeal outcome may have moved.",
-      "id": "burrow-0522",
-      "date": "2026-11-10"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "mechanism",
-      "hook": "Vitamin C supplements can lower your amphetamine levels.",
-      "body": "The lisdexamfetamine label lists urinary acidifying agents, such as ascorbic acid, as lowering amphetamine blood levels, because acidic urine speeds renal excretion. Alkalinizing agents, like sodium bicarbonate, do the reverse. The label concerns pharmacological doses, not a glass of orange juice, but during titration it is a variable you can control. **Keep vitamin C supplements away from your dose window** and note any change in your log. Otherwise a lower perceived effect gets blamed on the dose itself.",
-      "depth": "Lisdexamfetamine is absorbed intact and converted in red blood cells, so the warning concerns the clearance of the dextroamphetamine it releases. Ask your prescriber before changing supplements. With a stable routine, the effect from a normal diet is likely small.",
-      "id": "burrow-0523",
-      "date": "2026-11-10"
-    },
-    {
-      "topic": "deal-craft",
-      "topicLabel": "Deal Craft",
-      "type": "insight",
-      "hook": "An MFN is only as strong as its comparison set.",
-      "body": "'No less favorable than any other actor on the picture' and 'than any similarly situated actor on any studio picture' describe different universes. Three drafting points decide the value: who defines **similarly situated**, whether the benefit is automatic or only on request, and whether it covers all terms or just one, such as fee or backend. A clause the studio can satisfy by redefining the peer group, or by paying the peer in a different currency of compensation, delivers nothing at the moment you need it.",
-      "depth": "Add a notice or audit right. Without one you learn about the better deal from the trade press, and delay can weaken your claim. Also check whether the MFN is tested only at signing or continues through the term, since many are drafted as one-time representations.",
-      "id": "burrow-0524",
-      "date": "2026-11-10"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "callback",
-      "hook": "Recall it: why does the auction winner usually overpay?",
-      "body": "Hint: every bidder's estimate was unbiased. Ten bidders, one common-value asset, noisy comps. Now ask whose error set the price. The winner is the bidder with the most positive error, so the winning bid sits above true value even though nobody was biased. That is the **winner's curse**. The fix is to shade your bid below your estimate, by more as the number of bidders and the noise increase.",
-      "depth": "It matters again in any competitive bid where everyone reads the same noisy signals, like a hot package or spec script. Winning is itself information: it tells you that you were the most optimistic person in the room. Condition your bid on having won before you submit it.",
-      "id": "burrow-0525",
-      "date": "2026-11-10"
     }
   ]
 }
