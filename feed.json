@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "A short variance swap loses quadratically, not linearly, in realized vol.",
+      "body": "A variance swap pays notional times realized variance minus strike variance. Express it in vega terms and the payoff in vol points is the vol gap times (realized + strike) divided by twice the strike. Take a strike of 20. Realized 30 costs the short **12.5 vol points, not 10**. Realized 40 costs 30, not 20. The convexity is built in, which is why sellers demand a premium over fair variance and why a single volatile month can erase a year of carry. A straddle seller has gamma risk. A variance seller has gamma risk that compounds.",
+      "depth": "This is also why variance swaps are quoted with a cap, often around 2.5x the strike in vol terms. Without it, a dealer's tail loss is unbounded in a squared payoff. Check the cap before comparing variance swap strikes to VIX-style fair value, because the cap is itself a priced option you are selling back.",
+      "id": "burrow-0646",
+      "date": "2026-12-05"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "insight",
+      "hook": "A signal computed on the close cannot fill at the close.",
+      "body": "Daily-bar backtests often compute a signal from today's close and then enter at that same close. That **assumes you traded the print before you knew it**. The fix is mechanical: lag every signal one bar and fill at the next open, or at a defined auction price you could reach in time. Expect the Sharpe to fall. It falls most for short-horizon mean reversion, because that edge lives in the exact move you just pretended to capture. If a strategy only survives with same-bar fills, it did not survive.",
+      "depth": "Market-on-close orders are legitimate only if your signal finishes before the exchange cutoff, roughly five to ten minutes before the close on US venues. Then the honest test is to compute the signal from data stamped before that cutoff, not from the final print.",
+      "id": "burrow-0647",
+      "date": "2026-12-05"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Thaler decided machine authorship only, not AI-assisted works.",
+      "body": "In 2025 the D.C. Circuit affirmed that the Copyright Act requires a human author, rejecting Stephen Thaler's registration for a work he said his Creativity Machine made alone. Practitioners keep citing it as if it settles AI-assisted works. It does not. Thaler **disclaimed any human contribution**, so the court never reached the harder question of how much human selection, arrangement, or editing makes an AI-assisted work protectable. That question is fact-specific, and your registration record is where it gets won or lost.",
+      "depth": "The Copyright Office's January 2025 report on copyrightability says prompts alone are not enough, while human selection, arrangement, and modification of outputs can be protected. So document the human choices at each step. A disclosure on the application, with a clear description of what you authored, matters more than the tool you used.",
+      "id": "burrow-0648",
+      "date": "2026-12-05"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "history",
+      "hook": "Kahneman's team guessed two years; reference class said seven to ten.",
+      "body": "Kahneman recounts a curriculum project he worked on with a team in Israel. Each member estimated the time to finish, and the answers clustered around roughly two years. Then the curriculum expert Seymour Fox was asked about comparable teams. He recalled that about 40 percent never finished, and that none of the finishers took under seven years or over ten. The group had the **outside view** in the room all along and ignored it. The project took about eight years, as Kahneman tells it.",
+      "depth": "The mechanism is that the inside view builds a plausible scenario from the specifics, and nothing in that process penalizes missing unknowns. The reference class prices the unknowns in. Start from the class average, then adjust modestly for what is truly different about your case.",
+      "id": "burrow-0649",
+      "date": "2026-12-05"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Two capture inboxes create a hidden task: remembering which one.",
+      "body": "Every place a thought can land is a place you must remember to check. For a weak working memory, that check is itself a prospective-memory task, and it is the first one to fail. So collapse capture to **one inbox**, whatever the source: phone, email, voice memo, paper. Route everything there in the moment, and process it once a day at a fixed time. Capture only works if the cost of capturing is near zero and the retrieval path is a single place.",
+      "depth": "The move is concrete. Pick the inbox that is already open most of the day. Forward or dictate into it, and kill the others as capture points. Audit after two weeks: any note found outside the inbox shows which leak to close. Tools decay, so rebuild the routine when it stops being used.",
+      "id": "burrow-0650",
+      "date": "2026-12-05"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "It matters again whenever you re-tune. Each new sweep adds more draws and more chances to crown a lucky cell. Judging the surface's shape, not its maximum, is the cheapest overfitting defense you have.",
       "id": "burrow-0535",
       "date": "2026-11-12"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Full Kelly has a 50% chance of halving your account.",
-      "body": "Full Kelly maximizes long-run growth, but the ride is brutal. In a continuous model, the probability your bankroll ever falls to fraction x of its starting value is simply x. So **full Kelly has a 50% chance of halving your account** at some point, and a 10% chance of falling 90%. Run half Kelly and the halving probability drops to roughly 12.5%, while you keep about three quarters of the growth rate. This is why practitioners size at a fraction of Kelly: the edge estimate is itself noisy.",
-      "depth": "The result comes from the lognormal approximation in Thorp's Kelly work: P(hit x) = x^(2/f - 1), where f is your fraction of Kelly. Real option payoffs are skewed and fat-tailed, so true drawdown odds are worse than this formula says.",
-      "id": "burrow-0526",
-      "date": "2026-11-11"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "insight",
-      "hook": "Filling option legs at mid can erase your whole edge.",
-      "body": "A backtest that fills multi-leg option trades at the mid assumes you never pay the spread. On an iron condor you cross four markets, and each leg's half-spread comes straight out of a premium that may be only a few dollars. If the strategy's edge is a few cents per share of variance premium, **a realistic fill model can flip the sign**. Test with fills at a fixed fraction of the spread, then rerun at the worst plausible fraction. If the edge only survives at mid, it was never an edge.",
-      "depth": "Also check for stale closing quotes on illiquid strikes, which flatter results. Wide-market strikes with little open interest often show a mid that no one would trade at. Scale your spread haircut with how far out-of-the-money each leg sits.",
-      "id": "burrow-0527",
-      "date": "2026-11-11"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "frontier",
-      "hook": "Prompts alone don't earn copyright; your selection and edits might.",
-      "body": "The U.S. Copyright Office's January 2025 report on copyrightability concluded that prompts alone, however detailed, don't give a user enough control over the output to make them the author. What can be protected is human-authored expressive input, human selection and arrangement of AI material, and human modifications to it. **Protection attaches to the human contribution, not the output as a whole.** The D.C. Circuit's 2025 decision in Thaler v. Perlmutter separately affirmed that a work needs a human author.",
-      "depth": "Practical trap: registration applicants must disclose AI-generated content beyond de minimis amounts and disclaim it. Undisclosed AI material can jeopardize a registration. For chain of title on AI-assisted scripts or audio, keep drafts and edit logs showing which expressive choices were human.",
-      "id": "burrow-0528",
-      "date": "2026-11-11"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "End each session by writing the exact next keystroke.",
-      "body": "Restarting a task costs more than continuing one, because you must rebuild context from a working memory that doesn't hold it. Research by Masicampo and Baumeister (2011) found that making a specific plan for an unfinished goal reduced its intrusion on later tasks. So before stopping, write **the literal next action, down to the file and the first line**, not 'work on the brief'. Next session your activation threshold drops, because initiation becomes reading instead of reconstructing.",
-      "depth": "Put it where you will land: top of the document or a pinned note, not a separate app. Test: could you do it with zero thinking while tired? If not, it's still a topic, not an action. Keep it to one line; longer notes become another task to start.",
-      "id": "burrow-0529",
-      "date": "2026-11-11"
-    },
-    {
-      "topic": "market-history",
-      "topicLabel": "Market History",
-      "type": "history",
-      "hook": "LTCM's trades converged, but its lenders would not wait.",
-      "body": "Long-Term Capital Management ran roughly 25 times leverage in 1998, reported at about $125 billion of assets on under $5 billion of equity. After Russia's August default, spreads it bet would converge widened instead. The positions were arguably sound; **the financing had a shorter horizon than the trade**. Margin calls forced sales into thin markets, pushing spreads wider still. In September 1998 the New York Fed organized a roughly $3.6 billion recapitalization by 14 banks.",
-      "depth": "The lesson for any convergence or short-vol book: being right eventually is not a risk limit. Size to the worst mark-to-market path your funding can survive, not the expected end state. Same shape as XIV, where the forced buying was structural.",
-      "id": "burrow-0530",
-      "date": "2026-11-11"
     }
   ]
 }
