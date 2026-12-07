@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Monthly SPX expires on Friday's open; weekly SPXW expires on its close.",
+      "body": "Standard third-Friday SPX options stop trading Thursday and settle Friday morning against the special opening quotation, built from each component's opening print. SPXW options, including the PM-settled contract that also expires that Friday, trade until Friday's close and settle on the closing value. Same index, same strike, different settlement clock. A spread with one SPX leg and one SPXW leg on the same date carries **a full session of gap risk between the two settlement points**. Check the root symbol, not just the expiry date, before you call a structure hedged.",
+      "depth": "The opening quotation uses each stock's first opening trade. A component that has not opened yet is typically carried at its prior close, so the settlement value can differ from where the index first prints. That makes the open a slightly noisy settlement point, and it matters most on volatile gap days.",
+      "id": "burrow-0656",
+      "date": "2026-12-07"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "insight",
+      "hook": "Every peek at your holdout spends some of it.",
+      "body": "A holdout set is a consumable. The first look gives an honest estimate. If that result changes what you do next, say you tweak the filter and look again, the second look is no longer independent of your choices. After a dozen rounds of look, adjust, look, you have fit the holdout through your own judgment even though no code ever trained on it. **Decide in advance how many times you will look**, and treat each look as a multiple-testing trial with its own deflation. When the budget is gone, the data is now training data and you need fresh bars.",
+      "depth": "Dwork and colleagues showed in 2015 that adaptive reuse of a holdout can be made statistically valid, but only with noise-adding mechanisms most trading research does not use. The practical substitute is a written log of every look and what you changed afterward.",
+      "id": "burrow-0657",
+      "date": "2026-12-07"
+    },
+    {
+      "topic": "hollywood-history",
+      "topicLabel": "Hollywood History",
+      "type": "history",
+      "hook": "The studios sued to kill the VCR, then lived off it.",
+      "body": "Universal and Disney sued Sony over the Betamax in 1976. Jack Valenti told Congress in 1982 that the VCR was to the film business what the Boston strangler was to a woman home alone. In 1984 the Supreme Court ruled 5-4 for Sony, holding that home time-shifting was fair use and that selling a device capable of **substantial noninfringing uses** is not contributory infringement. Within a few years, home video was reportedly producing more studio revenue than theatrical release. The industry fought the technology that rebuilt its P&L.",
+      "depth": "Sony's substantial-noninfringing-use test is the doctrine that Grokster narrowed with its inducement theory in 2005. It is now the argument both sides reach for when the defendant is a general-purpose generative tool rather than a copying machine.",
+      "id": "burrow-0658",
+      "date": "2026-12-07"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Acidic urine clears amphetamine faster; mind your vitamin C timing.",
+      "body": "Amphetamine is cleared partly by the kidneys, and how much depends on urinary pH. The lisdexamfetamine label notes that urinary acidifiers such as ascorbic acid raise excretion and lower blood levels. Alkalinizers such as sodium bicarbonate and some antacids do the opposite and prolong exposure. The move: during titration, **keep acidifier and antacid intake consistent**, and tell your prescriber about large vitamin C doses or regular antacid use. Otherwise a dose change and a hidden pH shift get tangled together, and you cannot tell which one caused the effect.",
+      "depth": "Lisdexamfetamine is a prodrug, so the red blood cell conversion step is not pH-dependent. The pH effect applies to the active dextroamphetamine afterward. Confirm specifics with your prescriber or pharmacist rather than adjusting on your own.",
+      "id": "burrow-0659",
+      "date": "2026-12-07"
+    },
+    {
+      "topic": "brain-science",
+      "topicLabel": "Brain & Focus",
+      "type": "mechanism",
+      "hook": "Caffeine doesn't remove sleep pressure, it hides it.",
+      "body": "Adenosine builds up the longer you are awake and drives sleepiness. Caffeine blocks adenosine receptors but does not clear the adenosine, so the pressure keeps accumulating behind the block. When caffeine wears off, the backlog arrives at once. Its half-life is roughly five hours on average, with wide variation from genetics and other factors. A 2 p.m. coffee therefore leaves about a quarter of the dose in your system at midnight. In one often-cited lab study, **400 mg taken six hours before bed** cut sleep by roughly an hour.",
+      "depth": "Your own half-life may run well above or below five hours. A practical test is to move your last caffeine earlier by two hours for a week and watch your Oura deep sleep and resting heart rate, rather than trusting how tired you feel.",
+      "id": "burrow-0660",
+      "date": "2026-12-07"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1200,6 @@
       "depth": "It matters again whenever a deal is close to signing and momentum is high, because that is when dissent is costliest. Run it before the signature, with each person writing their failure story privately first, then compare. The private step stops the loudest voice from anchoring the group.",
       "id": "burrow-0545",
       "date": "2026-11-14"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Short calls get assigned when extrinsic value falls below the dividend.",
-      "body": "Early exercise of an American call is rational only for the night before an ex-dividend date, and only when the option's **extrinsic value is less than the dividend**. A deep in-the-money call has almost no time value left, so the holder converts to stock to capture the payout. If you are short that call, perhaps the short leg of a call spread or a calendar, you wake up assigned and short stock, owing the dividend. Check the extrinsic value of every deep ITM short call the day before ex-date, not on expiration week.",
-      "depth": "Puts have the mirror logic, driven by interest: a deep ITM put gets exercised early when the interest earned on the strike proceeds exceeds the remaining extrinsic value. Large special dividends make the call-side risk sharper, since the threshold is the dividend size.",
-      "id": "burrow-0536",
-      "date": "2026-11-13"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "insight",
-      "hook": "A t-stat of 2 stops meaning anything after hundreds of tries.",
-      "body": "The textbook t-stat of 2 assumes you ran one test. Harvey, Liu and Zhu (2016) surveyed the factor literature, where hundreds of factors had been tested, and argued that **new strategies should clear a t-stat of roughly 3.0**. The logic is plain: run 100 independent junk ideas and about five will pass a 5% threshold by luck alone. Keep a log of every variant you tried, including the abandoned ones, and count them. Your honest hurdle depends on the number of trials, not on the one chart you are looking at.",
-      "depth": "The 3.0 figure is a rough guide for a field-wide search. Your own hurdle depends on how many variants you actually tested. Corrections like Bonferroni or the deflated Sharpe formalize the same idea.",
-      "id": "burrow-0537",
-      "date": "2026-11-13"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "history",
-      "hook": "Kahneman's team knew the base rate, then ignored it.",
-      "body": "Kahneman recounts a curriculum project where his team estimated roughly two years to finish. He then asked a colleague, Seymour Fox, how similar teams had fared. Fox reported that about 40% never finished, and that the rest took seven to ten years. The team **knew the reference class and still stuck with their own estimate**. The project reportedly took about eight years, and the curriculum was hardly used. The inside view feels like analysis because it is detailed. The outside view feels like an insult because it is generic. Ask for the distribution first, then adjust.",
-      "depth": "Kahneman describes this in Thinking, Fast and Slow as the moment he understood the planning fallacy. Bent Flyvbjerg later turned reference-class forecasting into a practical method for large infrastructure projects.",
-      "id": "burrow-0538",
-      "date": "2026-11-13"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "ADHD is a performance gap, so put the cue where you act.",
-      "body": "Barkley's framing is that ADHD is less a failure to know what to do than a failure to **use what you know at the point of performance**. That is why a calendar alert at 9:00 often fails. It fires in the wrong place, and the cue is detached from the moment of action. The move is to relocate the cue to the spot where the behavior happens. Put the pill organizer next to the coffee maker, and the contract to review on the chair you will sit in. Put the cue in the physical path of the action, not in an app.",
-      "depth": "This works by externalizing working memory into the environment, so initiation depends less on internal retrieval. Test it with one recurring task for a week and see whether you needed the reminder at all.",
-      "id": "burrow-0539",
-      "date": "2026-11-13"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "The Paramount decrees banned studios from theaters for 72 years.",
-      "body": "After the Supreme Court's 1948 Paramount ruling, the majors had to separate production from exhibition and give up **block booking and blind bidding**. Consent decrees enforced this for decades, and the Justice Department moved to terminate them in 2019. A federal judge ended them in August 2020, with a two-year sunset on the block booking and circuit dealing bans. The rhyme is that streamers now own both production and distribution to the home, which is the integration the 1948 case was meant to prevent in theaters.",
-      "depth": "The Justice Department's argument was that streaming and changed economics had made the original theory of harm obsolete. Studios can now legally buy theaters, though none has made a major move to do so yet.",
-      "id": "burrow-0540",
-      "date": "2026-11-13"
     }
   ]
 }
