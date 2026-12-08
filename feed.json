@@ -1,6 +1,57 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "cards": [
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "callback",
+      "hook": "Recall it: what does a perfectly calibrated forecaster still lack?",
+      "body": "Hint: you say 30 percent on every question, and the event really does happen 30 percent of the time. Reliability is perfect, yet your Brier score is 0.21, the same as someone who knows only the base rate. What is missing is **resolution**: how far your forecasts separate the cases that happen from the cases that do not. Brier equals reliability minus resolution plus uncertainty. Calibration gets you to the base rate. Skill is the spread beyond it.",
+      "depth": "This matters again whenever you judge your own forecasts or a model's. A calibration plot alone can flatter a forecaster who never commits. Check the sharpness of the forecasts too, and compare Brier against the base-rate score.",
+      "svg": null,
+      "id": "burrow-0661",
+      "date": "2026-12-08"
+    },
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Variance swaps weight each strike by one over strike squared.",
+      "body": "A variance swap's fair strike is replicated by a static strip of out-of-the-money options, each weighted by **one over strike squared**. Low strikes get the most contracts. That weighting holds dollar gamma roughly constant as spot moves, so the exposure is to variance wherever spot wanders. It also means the fair strike prices the whole smile, not one strike. With steep skew it sits above at-the-money implied vol. Selling variance is selling the left tail in bulk, sized by how heavily the put wing is weighted.",
+      "depth": "The math is the log contract: variance is the expected value of the log-return payoff, and its option replication gives the 1/K squared density. This is why vega notional and variance notional differ, and why a short variance position bleeds fastest when spot gaps through low strikes.",
+      "id": "burrow-0662",
+      "date": "2026-12-08"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "mechanism",
+      "hook": "Overlapping labels leak the future into your cross-validation folds.",
+      "body": "If your label is a 10-day forward return, neighboring samples share most of their outcome window. Random k-fold puts one sample in training and its overlapping twin in the test set, so the model has effectively seen the answer. The score looks like skill and is really memory. The fix is to **purge** every training sample whose label window overlaps the test fold, then add an embargo period after it. Scores often fall sharply once you do, and the lower number is the honest one.",
+      "depth": "Lopez de Prado popularized purged k-fold with embargo for financial ML. The embargo covers serial correlation in features that purging alone misses. The cost is less training data per fold, which is the correct price for removing leakage.",
+      "id": "burrow-0663",
+      "date": "2026-12-08"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "SAG-AFTRA's replica consent requires a reasonably specific description of use.",
+      "body": "Under SAG-AFTRA's 2023 TV/theatrical contract, an employment-based digital replica needs the performer's consent, and that consent must include a **reasonably specific description** of the intended use. Blanket language like 'in any technology now known or later devised' does not do that work. Using the replica in a different picture needs fresh consent. Payment is reported to attach to the days the performer would have worked in person. Many riders still carry boilerplate that misses this standard.",
+      "depth": "Independently created replicas run on a separate track, with consent and a bargained payment of their own. When reviewing a rider, first identify which track the replica is on, then test whether the use description is specific enough to survive a guild claim.",
+      "id": "burrow-0664",
+      "date": "2026-12-08"
+    },
+    {
+      "topic": "ai-orchestration",
+      "topicLabel": "AI Systems",
+      "type": "mechanism",
+      "hook": "Models recall the edges of context better than the middle.",
+      "body": "Liu and colleagues reported in 2023 that accuracy follows a U shape by position. Models answer best when the relevant passage sits at the start or end of the context, and worse when it is buried in the middle, even for models built for long context. Order is therefore a design parameter. **Put instructions and the critical evidence at the edges**, and rank retrieved chunks so the strongest land first and last. A bigger window does not mean uniform attention.",
+      "depth": "Newer models have narrowed this gap, so do not assume it either way. Build a small eval that varies the position of one needed fact across your real prompts, then measure your own model. Fix ordering only where the curve actually dips.",
+      "id": "burrow-0665",
+      "date": "2026-12-08"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1150,56 +1201,6 @@
       "depth": "The cost curve is asymmetric: gaps slightly too long hurt less than gaps too short. When unsure, err toward waiting longer, as long as retrieval still partly succeeds.",
       "id": "burrow-0550",
       "date": "2026-11-15"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Deep in-the-money puts get exercised for the interest, not the intrinsic.",
-      "body": "An American put holder who exercises receives the strike in cash today and can earn interest on it. Waiting keeps the optionality but forfeits that interest. When a put's **extrinsic value falls below the interest on the strike** over its remaining life, exercising beats holding. Deep in-the-money, low-vol puts get there first, because their time value has decayed toward zero. If you are short one, assignment tends to arrive when the put trades at or near parity. European-style index options like SPX can't be exercised early, so this risk lives in single names and ETFs.",
-      "depth": "It mirrors the call case: calls get exercised early to capture a dividend, puts to capture interest. On every deep in-the-money short put, compare extrinsic value to strike times rate times time remaining, and roll before it reaches that line. Higher rates raise the threshold and pull the risk forward.",
-      "id": "burrow-0541",
-      "date": "2026-11-14"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "frontier",
-      "hook": "A model is not an infringing copy, said the UK court.",
-      "body": "In Getty Images v Stability AI, the English High Court ruled in November 2025 on the secondary infringement claim. It held that Stable Diffusion's weights do not store or reproduce Getty's works, so the model is **not an \"infringing copy\"** under the statute, even though it was trained on them. Getty had earlier dropped its primary training claim, reportedly because it could not show the training happened in the UK. It won only narrow trademark findings tied to watermarks in generated outputs. Practitioners reading this as 'UK says training is fine' are skipping the territorial point.",
-      "depth": "The real lesson is jurisdictional. Where training physically occurs decides which copyright regime applies, and weights may sit outside the 'copy' concept entirely. That makes the location of compute a diligence item. Check the current appeal status before relying on the reasoning in a memo.",
-      "id": "burrow-0542",
-      "date": "2026-11-14"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Track resting heart rate during stimulant titration; Oura already does.",
-      "body": "Stimulants act on noradrenaline as well as dopamine, and on average they raise resting heart rate and blood pressure by a modest amount. Titration is when you are most likely to see the effect, and the effect varies by person. You already wear a sensor. **Bring two weeks of trend data to the prescriber visit**: resting heart rate, HRV, and sleep latency, with dose changes marked on the dates they happened. That replaces 'I think I sleep worse' with a dated comparison the prescriber can act on.",
-      "depth": "Sleep is the second-order effect to watch, since late-day stimulant exposure can delay sleep onset and your CPAP data adds a second signal. Treat the numbers as questions for the prescriber, not a basis for changing the dose yourself.",
-      "id": "burrow-0543",
-      "date": "2026-11-14"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "insight",
-      "hook": "Max drawdown in a backtest is a lower bound, not an estimate.",
-      "body": "Your backtest is one path drawn from a process that could have produced many. If a future path of the same length comes from the same process, then by symmetry there is **roughly a coin-flip chance it draws down further than your worst historical drawdown**. Over longer horizons, the odds of a deeper hole climb toward certainty, because the expected worst drawdown keeps growing with time. Reporting the historical max drawdown as the risk number quietly assumes you got the median path, and nobody gets to know that.",
-      "depth": "Resample instead. Block-bootstrap your returns to preserve autocorrelation, build a distribution of max drawdowns, and size to the 95th percentile rather than the one you observed. If the strategy sells convexity, assume the bootstrap understates the tail, since the sample may contain no true crisis.",
-      "id": "burrow-0544",
-      "date": "2026-11-14"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "callback",
-      "hook": "Recall it: why does a pre-mortem beat asking what might go wrong?",
-      "body": "Think of the 1989 study by Mitchell, Russo and Pennington, and of one phrase: prospective hindsight. Asked what might happen, people judge plausibility. Told the deal already failed, they explain a fact. Subjects in the failure condition reportedly generated reasons with roughly 30 percent more accuracy and detail. The answer: **certainty about the outcome switches the mind from forecasting to explaining**, and assumed failure removes the social cost of being the doubter in the room.",
-      "depth": "It matters again whenever a deal is close to signing and momentum is high, because that is when dissent is costliest. Run it before the signature, with each person writing their failure story privately first, then compare. The private step stops the loudest voice from anchoring the group.",
-      "id": "burrow-0545",
-      "date": "2026-11-14"
     }
   ]
 }
