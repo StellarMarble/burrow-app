@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "A calendar spread trades forward volatility, not front or back vol.",
+      "body": "Variance is additive in time, so the market-implied vol between two expiries is **forward variance**: (σ2²T2 − σ1²T1) / (T2 − T1). Take 30-day IV at 20 and 60-day IV at 22. The forward vol for days 30 to 60 is roughly 23.8, not 22. Your calendar's long back month and short front month together express one view: realized vol in that window will land above or below 23.8. Quoting the two IVs separately hides the real strike price of the bet. Rolling a term structure is just rolling forward variance.",
+      "depth": "This is why an upward-sloping curve is not automatically cheap to own at the back. The slope is partly arithmetic: even a flat expected-variance path gives forward vol above the back-month IV when the curve rises. Compare forward vol to your realized forecast for that exact window, not to spot IV.",
+      "id": "burrow-0666",
+      "date": "2026-12-09"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "mechanism",
+      "hook": "Bid-ask bounce fakes mean reversion in your daily-close backtest.",
+      "body": "Closing prints jump between bid and ask at random. Roll's 1984 model shows this produces **negative serial covariance** equal to minus the squared half-spread, even when true value follows a pure random walk. A reversal strategy then looks profitable: it buys the prints that landed on the bid and sells the ones on the ask. The edge is the spread you cannot actually capture, since live you pay the very spread the backtest used as signal. The fix is to lag the signal a day, or test on midquote series, then charge realistic costs.",
+      "depth": "The effect is largest in illiquid names and wide-spread options, which is exactly where short-horizon reversal backtests look best. A quick diagnostic: if the reversal Sharpe collapses after skipping one day between signal and entry, you were harvesting microstructure noise.",
+      "id": "burrow-0667",
+      "date": "2026-12-09"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "practice",
+      "hook": "Imagine the deal already failed, then explain why.",
+      "body": "Gary Klein's pre-mortem works because of **prospective hindsight**. Asking \"what could go wrong?\" invites defending the plan. Asking \"it failed; why?\" treats failure as a fact needing explanation, and people generate more and more specific causes. A 1989 study by Mitchell, Russo and Pennington is reported to have found roughly 30 percent more reasons identified under that framing. Run it before signing or sizing a position: five minutes, each person writes causes silently first, then pool. Silence first matters because the loudest voice otherwise anchors everyone.",
+      "depth": "Use it on a trade thesis too. Write the failure story in past tense: \"I lost 3R because front-month vol crushed after the catalyst.\" Any cause you can name that specifically is a risk you can size, hedge, or avoid before it costs you.",
+      "id": "burrow-0668",
+      "date": "2026-12-09"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Novelty is why your productivity system worked for two weeks.",
+      "body": "A new system delivers a novelty response, and responses to novel stimuli habituate. When it fades, adherence drops, and the usual conclusion is that the system failed or you did. The mechanism is **tool decay**: the structure was fine, the novelty was doing the work. The concrete move is to keep the invariant core, such as one capture inbox and one next-action list, and rotate only the surface on a calendar date. Put \"change the skin\" on the calendar at week three, before the slump, not after.",
+      "depth": "Do not rebuild the logic each time; that costs hours and resets your data. Swap theme, layout, location, or the cue that triggers review. Decide the rotation in advance so the change is scheduled, not another impulsive overhaul.",
+      "id": "burrow-0669",
+      "date": "2026-12-09"
+    },
+    {
+      "topic": "market-history",
+      "topicLabel": "Market History",
+      "type": "history",
+      "hook": "Niederhoffer was right the next day and still wiped out.",
+      "body": "Victor Niederhoffer's fund sold deep out-of-the-money S&P puts for years. On October 27, 1997, the S&P 500 fell about 7 percent on the Asian crisis spillover, far past his strikes. Margin calls came in, brokers liquidated his positions at the lows, and the fund was wiped out. The market then bounced roughly 5 percent the very next day. The lesson is that **margin is a path constraint**, not a terminal-value one. Being correct about where prices end up is worthless if you cannot survive the route to there.",
+      "depth": "The same structure recurs: LTCM in 1998, XIV in 2018. Short-premium books fail on liquidation timing and collateral rules, not on thesis. Size so the worst plausible intraday gap leaves you holding the position, not forced out of it.",
+      "id": "burrow-0670",
+      "date": "2026-12-09"
+    },
     {
       "topic": "decision-science",
       "topicLabel": "Decision Science",
@@ -1151,56 +1201,6 @@
       "depth": "Pair it with your own estimate log: write a guess before the task and the actual time after. After a couple of weeks you will have a personal correction ratio, which turns planning from feeling into arithmetic.",
       "id": "burrow-0555",
       "date": "2026-11-16"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "insight",
-      "hook": "The variance risk premium is wages for holding your worst days.",
-      "body": "Index implied volatility has historically sat above subsequent realized volatility, by roughly three to four vol points on the S&P 500 in many studies. That gap is why systematic short vol looks like free money in a backtest. But the premium is not an inefficiency waiting to be farmed. It is **payment for absorbing crash risk** at the moment marginal utility of money is highest. The return stream is a long run of small gains punctuated by gap losses that arrive when correlations go to one and liquidity vanishes. Size the position for the left tail, because the average month tells you almost nothing about the month that matters.",
-      "depth": "The tell is in the skew: the premium is largest in the OTM puts, where buyers pay most above fair realized-vol value. Selling there collects the most carry and carries the most convexity against you. Sharpe ratios on short-vol books flatter them because the return distribution is not symmetric.",
-      "id": "burrow-0546",
-      "date": "2026-11-15"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "mechanism",
-      "hook": "Signal on the close, fill on the close: that is look-ahead.",
-      "body": "A common bug: compute today's signal from today's closing price, then assume you traded at that same close. In live trading the signal does not exist until the bar prints, so the fill happens after it. The fix is to **lag the signal one bar** and fill at the next open, or model a market-on-close order submitted before the exchange cutoff, which at NYSE is 3:50 pm ET, using data available at that time. The bias is invisible in code review because every line looks correct. It shows up as suspiciously high short-horizon Sharpe ratios that collapse the moment you trade the strategy with real timestamps.",
-      "depth": "Quick test: shift your signal by one bar and rerun. If performance falls off a cliff, the original edge was the same-bar fill. A real edge degrades gradually with delay, a leak dies instantly.",
-      "id": "burrow-0547",
-      "date": "2026-11-15"
-    },
-    {
-      "topic": "deal-craft",
-      "topicLabel": "Deal Craft",
-      "type": "insight",
-      "hook": "A precise first offer anchors harder than a round one.",
-      "body": "First offers anchor the whole negotiation; Galinsky and Mussweiler's 2001 experiments showed this, and the finding has been replicated widely. A refinement from Mason, Lee, Wiley and Ames (2013) reported that **precise numbers anchor more strongly** than round ones. Counterparties seem to infer that a figure like 4.85 million came from detailed analysis, so they adjust their counter less. A round 5 million reads as a placeholder to haggle around. The practical move is to open with a number that looks derived, such as a specific comp-based multiple, rather than a number that looks aspirational. Then say what it is derived from.",
-      "depth": "Caveat: precision helps only when it looks credible. A precise number with no visible logic reads as theater, and a sophisticated counterparty will reprice from their own anchor instead of yours.",
-      "id": "burrow-0548",
-      "date": "2026-11-15"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "mechanism",
-      "hook": "Lisdexamfetamine is rate-limited by your blood, not your stomach.",
-      "body": "Lisdexamfetamine is an inactive prodrug. It is absorbed intact, then **cleaved in red blood cells** to d-amphetamine and lysine, and that enzymatic step controls how fast active drug appears. The label reports peak d-amphetamine around 3.5 to 4 hours after the dose and a duration of roughly 13 to 14 hours in adults. The move: treat dose time as a sleep decision as well as a focus decision. If your Oura shows longer sleep latency or a higher overnight resting heart rate on later-dose days, shift the dose earlier and compare over a week.",
-      "depth": "This is a log-and-compare experiment, not a prescription. Bring the dose-time versus sleep-latency table to your prescriber during titration, since they can act on data far better than on a general report of feeling wired at night.",
-      "id": "burrow-0549",
-      "date": "2026-11-15"
-    },
-    {
-      "topic": "brain-science",
-      "topicLabel": "Brain & Focus",
-      "type": "mechanism",
-      "hook": "Space reviews at roughly 10 to 20 percent of when you need it.",
-      "body": "The spacing effect is among the most robust findings in memory research. Cepeda and colleagues' large 2008 study mapped the optimal gap between study sessions against how long you need to retain the material. The result, roughly: for a test a week away, review about a day later, and for a test a year away, the best gap stretches to weeks. **The ideal gap is a fraction of the retention interval**, around 10 to 20 percent for shorter horizons and a smaller share for longer ones. Too short and review feels easy but builds little. Too long and you relearn from scratch.",
-      "depth": "The cost curve is asymmetric: gaps slightly too long hurt less than gaps too short. When unsure, err toward waiting longer, as long as retrieval still partly succeeds.",
-      "id": "burrow-0550",
-      "date": "2026-11-15"
     }
   ]
 }
