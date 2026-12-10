@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Short calls get assigned early when extrinsic value drops below the dividend.",
+      "body": "An American call is almost never exercised early, with one exception: the session before ex-dividend. A holder of a deep in-the-money call compares the dividend to the call's remaining extrinsic value. If the dividend is larger, exercising captures it and selling the option does not. So the **risk window is the day before the ex-date**, when your short call's extrinsic is below the payout. Assignment posts overnight. You wake up short stock on the ex-date and owe the dividend. In a vertical, the short leg can be assigned while the long leg stays open, leaving you briefly naked into the open.",
+      "depth": "Check extrinsic on every short ITM call the afternoon before ex-date, and roll or close any leg where extrinsic is under the dividend. Hard-to-borrow names with large special dividends make this worse. Puts have the mirror case, driven by interest rates rather than dividends.",
+      "id": "burrow-0671",
+      "date": "2026-12-10"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "mechanism",
+      "hook": "Stops in a backtest fill at the stop price. Gaps do not.",
+      "body": "A stop order becomes a market order once triggered. If price gaps through your level overnight, the real fill is the next available print, often the open, not the stop. Backtests that fill at the stop price **credit you with a loss you never got to take**. The error is largest exactly where stops matter most: earnings, macro shocks, weekend news. It also flatters trend and short-premium systems, whose whole edge is bounded losses. Fix it mechanically: on every bar, fill at the worse of the stop price and the open, then add slippage on top.",
+      "depth": "Compare your average realized loss per stopped trade to your nominal stop distance. If they match to the tick, the simulator is lying. Intraday stops need tick or at least minute data to avoid assuming the stop hit before the target.",
+      "id": "burrow-0672",
+      "date": "2026-12-10"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Tennessee's ELVIS Act reaches the tool maker, not just the impersonator.",
+      "body": "Most likeness statutes target the person who uses a replica. Tennessee's ELVIS Act, effective July 1, 2024, extends the right of publicity to voice, including simulations, and also creates liability for **distributing technology whose primary purpose is producing** an unauthorized voice or likeness. That shifts exposure upstream to voice-cloning vendors and platforms. Practitioners advising studios and labels should note the asymmetry: a clone-tool provider now has a state-law problem independent of any copyright theory.",
+      "depth": "The 'primary purpose' standard is the open question, and to my knowledge it is largely untested in court. General-purpose models will argue they fall outside it. Expect the first cases to turn on marketing claims and feature design.",
+      "id": "burrow-0673",
+      "date": "2026-12-10"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "insight",
+      "hook": "A range offer anchors them on your worst number.",
+      "body": "Negotiators love offering a range to look flexible: 'we're thinking 400 to 500.' Research on range offers, notably by Ames and Mason, reported that counterparties **respond mostly to the bottom of the range**, so their counters cluster near your low end. You gave away the upper half while feeling generous. The better move is a single precise number at the top you can defend, or a package of equivalent offers. If you must signal flexibility, do it with scope or terms, not with a price band.",
+      "depth": "Ranges can work when a counterparty has already anchored high, since your range then bounds the conversation from below. The failure case is opening with one. Precise figures like 462 rather than 460 also tend to read as better-researched.",
+      "id": "burrow-0674",
+      "date": "2026-12-10"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "callback",
+      "hook": "Recall it: where should the small reward for a hard task land?",
+      "body": "Think back to delay discounting and the hyperbolic curve, V = A / (1 + kD). Ask where the curve is steepest. Right near zero. The answer: **attach the reward at delay zero**, immediately on finishing or even during the work, such as the good coffee, the walk, or the episode only after the filing is sent. The gap between now and ten minutes from now outweighs the gap between two weeks and three, so a distant payoff barely registers against anything immediate.",
+      "depth": "It matters again because the instinct is to rely on the big deferred payoff, such as the client, the fee, or the relief. That payoff is real but sits on the flat part of the curve. A small, immediate, reliable reward is what the steep part of the curve can actually see.",
+      "id": "burrow-0675",
+      "date": "2026-12-10"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "The cost is an extra call and a lost-context risk if the spec is vague. Treat disagreement between writer and verifier as the signal: route those cases to a human or a third pass, not to a tie-break by the writer.",
       "id": "burrow-0560",
       "date": "2026-11-17"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "callback",
-      "hook": "Recall it: why does half Kelly cut halving risk so sharply?",
-      "body": "Think about the rule that the chance of ever touching a fraction x of your bankroll equals x at full Kelly. Now scale the bet to half. The exponent changes: the probability becomes x raised to the power (2 divided by f, minus 1), where f is your fraction of Kelly. At f = 0.5, the chance of ever halving falls from 50% to **roughly 12.5%**, while you keep about 75% of the growth rate. You give up a quarter of the growth and cut the deep-drawdown risk by about four times.",
-      "depth": "It matters again because your edge estimate is noisy and usually overstated. Overbetting past full Kelly lowers growth and raises ruin risk, while underbetting only lowers growth linearly. The loss is asymmetric, so size to the lower end of your edge estimate.",
-      "id": "burrow-0551",
-      "date": "2026-11-16"
-    },
-    {
-      "topic": "kid-development",
-      "topicLabel": "Little Humans",
-      "type": "insight",
-      "hook": "Conversational turns predict language better than word counts do.",
-      "body": "The famous 30 million word gap has been challenged on replication and methodology. A cleaner finding came from Romeo and colleagues in 2018: among children aged 4 to 6, the number of back-and-forth exchanges with adults tracked language scores and activity in Broca's area. This held even after controlling for the sheer number of words the child heard. **Serve and return beats broadcasting.** Narrating at a toddler from across the room is not the same as pausing, waiting for the babble or the point, and answering it.",
-      "depth": "The practical move is to wait a few seconds after you speak, then respond to whatever came back, even if it is a grunt. The study is correlational, but it fits the broader serve-and-return research. Treat it as a good reason to prefer dialogue, not a guarantee of an outcome.",
-      "id": "burrow-0552",
-      "date": "2026-11-16"
-    },
-    {
-      "topic": "ai-orchestration",
-      "topicLabel": "AI Systems",
-      "type": "mechanism",
-      "hook": "Pass@k flatters your agent; reliability is pass^k.",
-      "body": "Pass@k asks whether at least one of k attempts succeeds. That is the right metric for a human picking the best of several drafts. It is the wrong one for an agent running unattended, where every run must work. Pass^k is the probability that **all k runs succeed**, roughly p to the power k if trials are independent. An agent that succeeds 90% of the time per task passes eight consecutive runs only about 43% of the time. The same agent scores near 100% on pass@8.",
-      "depth": "Report both numbers and match the metric to the deployment. For production agents, run each eval task several times and track the consistency gap. A wide gap between pass@k and pass^k means your problem is variance, which prompt tweaks and tighter tool design often fix better than a bigger model.",
-      "id": "burrow-0553",
-      "date": "2026-11-16"
-    },
-    {
-      "topic": "market-history",
-      "topicLabel": "Market History",
-      "type": "history",
-      "hook": "XIV's own rebalance forced it to buy the spike.",
-      "body": "On February 5, 2018, the VIX closed at roughly 37, up from about 17, its largest one-day point jump on record. Inverse VIX products like XIV were short VIX futures, and to keep their daily exposure at minus one they had to **buy futures into the close**, after the spike had already happened. That buying pushed futures higher, which forced more buying. XIV's indicative value reportedly fell by more than 90% after hours, and Credit Suisse announced it would accelerate the note. The instrument did not fail because the thesis was wrong. It failed because the mechanism that held its exposure fixed was pro-cyclical.",
-      "depth": "The lesson is about structure: any product that rebalances daily to a constant leverage target is implicitly short gamma. When the move exceeds what the product can absorb, the rebalance itself feeds the move.",
-      "id": "burrow-0554",
-      "date": "2026-11-16"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Make elapsed time visible; your internal clock will not.",
-      "body": "Meta-analytic work on ADHD reports consistent impairments in time perception and time reproduction, especially in estimating and reproducing durations. Your internal sense of how long a task has taken is a noisy instrument, so stop consulting it. Use an **external countdown that shows time disappearing**, such as a visual timer on your desk, set for a block you chose in advance. The goal is not discipline. It replaces an unreliable internal measurement with a reliable external one, so the cue to switch or stop fires from the environment instead of from your sense of time.",
-      "depth": "Pair it with your own estimate log: write a guess before the task and the actual time after. After a couple of weeks you will have a personal correction ratio, which turns planning from feeling into arithmetic.",
-      "id": "burrow-0555",
-      "date": "2026-11-16"
     }
   ]
 }
