@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "You learn your expiry assignment after the market has closed.",
+      "body": "Equity options stop trading at 4:00 pm ET, but holders can submit exercise instructions to the OCC until roughly 5:30 pm ET. Once the bell rings you can no longer hedge, and your assignment arrives overnight. A short strike sitting near the money at expiration is therefore a bet you cannot see. If the stock closes within pennies of the strike, you may wake up long or short 100 shares per contract you thought had expired worthless. **Pin risk is an after-hours exposure**, and the only cure is acting before the close: buy back or roll the short strike, or accept an unhedged gap at Monday's open.",
+      "depth": "Holders also act on after-hours news, so an out-of-the-money option can still be exercised and an in-the-money one can be abandoned. Cash-settled index options like SPX remove the problem entirely, because nothing is delivered and no stock position appears.",
+      "id": "burrow-0676",
+      "date": "2026-12-11"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "mechanism",
+      "hook": "Best of 100 worthless strategies shows a Sharpe near 2.5.",
+      "body": "The standard error of an annualized Sharpe ratio is roughly one divided by the square root of years tested. With one year of data, a strategy with zero true edge has a measured Sharpe that wobbles by about 1. Test 100 independent worthless variants and the best one has an expected z-score near 2.5. That is a number a fund would put in a pitch deck, produced by nothing. **Selection is the edge you manufactured.** The fix is to count every variant you tried, including the ones you discarded in your head, and then deflate for that count.",
+      "depth": "Bailey and Lopez de Prado's deflated Sharpe ratio formalizes this. It raises the hurdle as a function of the number of trials, sample length, skew, and kurtosis. The hard part is the honest trial count, because most researchers undercount what they actually tried.",
+      "id": "burrow-0677",
+      "date": "2026-12-11"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "insight",
+      "hook": "A 90% accurate signal on a 1% event is mostly false alarms.",
+      "body": "Say a signal catches 90 percent of real events and false-fires on 10 percent of non-events. The event occurs 1 percent of the time. Out of 1,000 cases, 9 true hits arrive alongside roughly 99 false alarms, so only about 8 percent of alerts are real. **The base rate does the damage**, not the signal quality. Intuition anchors on the 90 and ignores the 1. Whenever you evaluate a tell, a pattern, or a witness, first ask what share of the world is the event, and only then ask how good the detector is.",
+      "depth": "The fix is natural frequencies: picture 1,000 cases instead of juggling probabilities. Gigerenzer's work showed that count-based phrasing markedly improves Bayesian reasoning, including among physicians. A rare-event trade signal needs very high specificity before a positive means anything.",
+      "id": "burrow-0678",
+      "date": "2026-12-11"
+    },
+    {
+      "topic": "hollywood-history",
+      "topicLabel": "Hollywood History",
+      "type": "history",
+      "hook": "The Paramount decrees lasted 72 years, then got a two-year fuse.",
+      "body": "The Supreme Court's 1948 Paramount decision forced the majors to separate production from theater ownership and banned practices like block booking and circuit dealing. The resulting consent decrees governed the business for roughly 72 years. In 2020 a federal court terminated them, with a two-year sunset on the block-booking and circuit-dealing bans. **The remedy outlived the market it was built to police.** The DOJ's argument was that streaming and changed distribution had undercut the original concerns, so the decrees were policing a chokepoint that had moved.",
+      "depth": "Fin-syn followed a similar arc. Those were FCC rules, later folded into consent decrees, and they fell once the networks stopped being the only gateway. Structural separations tend to die when the bottleneck they policed stops being the bottleneck.",
+      "id": "burrow-0679",
+      "date": "2026-12-11"
+    },
+    {
+      "topic": "kid-development",
+      "topicLabel": "Little Humans",
+      "type": "insight",
+      "hook": "The marshmallow test mostly measures family background, not willpower.",
+      "body": "The famous finding was that preschoolers who waited for a second marshmallow did better in later life. In 2018, Watts, Duncan, and Quan replicated it with a much larger and more diverse sample of roughly 900 children. The link to later outcomes came out about half the original size, and it shrank further once family background and early cognitive ability were controlled. **Waiting is a rational bet on whether adults deliver.** If a child's experience says promises fall through, grabbing the first treat is the smart play, not a character flaw.",
+      "depth": "Kidd, Palmeri, and Aslin (2013) tested this directly. Children who had just met an unreliable experimenter waited roughly 3 minutes on average, versus roughly 12 for those who met a reliable one. The practical move is to keep small promises, because reliability is what builds a child's willingness to wait.",
+      "id": "burrow-0680",
+      "date": "2026-12-11"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "Test the list by the end of the day. If you act on most items anyway, the break is too far away, so shorten the interval. If you never open the list, it has become a graveyard, so give it a daily review slot and delete items older than a week.",
       "id": "burrow-0565",
       "date": "2026-11-18"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Your gamma scalp breaks even at the implied daily move.",
-      "body": "A delta-hedged long option earns roughly half gamma times S squared times the difference between each day's squared return and implied variance per day. So the **breakeven is the implied daily move**: implied vol divided by the square root of 252. At 16% implied, that is about 1.0% a day. Because P&L sums squared returns, one 3% day pays like nine 1% days. You do not need steady movement. You need total realized variance to beat what you paid, and rehedging frequency only changes how much of it you capture.",
-      "depth": "The caveat is that gamma P&L is weighted by S squared times gamma, which peaks near the strike. A big move away from the strike pays less than the same move near it. Realized variance that happens while you are at-the-money is worth more than variance that happens after the spot has drifted away.",
-      "id": "burrow-0556",
-      "date": "2026-11-17"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "practice",
-      "hook": "A backtested stop fills at the stop. A real one doesn't.",
-      "body": "A stop order becomes a market order once triggered, so it fills at the next available price, not at your level. Daily-bar backtests that exit at the stop price assume zero slippage on exactly the days when liquidity is worst. Gaps through the level, overnight or on news, are where this hurts most. The fix is to **fill stops at the worse of the stop or the next bar's open**, plus a spread penalty. Rerun it. Strategies that look smooth with idealized stops often show fatter left tails, and sometimes the stop turns out to be decoration.",
-      "depth": "For short-premium books this matters twice. Stops on short options are triggered on option prices, which widen and gap with the underlying. Test on quotes if you have them, and treat any mid-based stop fill as optimistic.",
-      "id": "burrow-0557",
-      "date": "2026-11-17"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "insight",
-      "hook": "Instructors saw praise backfire and criticism work. It was regression.",
-      "body": "Kahneman described Israeli Air Force flight instructors who noticed that cadets praised after an excellent landing usually did worse next time, while those scolded after a poor one improved. The instructors concluded that criticism works and praise harms. In fact, **exceptional performances are followed by average ones** because performance mixes skill with luck. Extreme results contain extreme luck, and luck does not repeat. The same trap hides in any feedback loop where you respond to outliers, including a trader who tweaks a system after its best or worst month.",
-      "depth": "The test is simple: would the next result likely be closer to average if you did nothing? If yes, compare against that baseline, not against the last outcome, before crediting your intervention.",
-      "id": "burrow-0558",
-      "date": "2026-11-17"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Schedule your system's decay review before the novelty wears off.",
-      "body": "New tools tend to work well at first, then quietly stop working. Reward-deficit accounts of ADHD suggest unchanging cues lose their pull faster, so a system's early success partly reflects novelty. The move is to **book a review date three weeks out** at the moment you set the system up. At that review, do not abandon the system. Change one parameter: where the cue sits, its form (paper, phone, spoken), or its timing. Keep the function and refresh the surface. Decay is an expected maintenance event, not a personal failure signal.",
-      "depth": "Log one line at the review: what the system did last week and what you changed. If three variants in a row fail, the mechanism is wrong, not the surface, and you should swap the underlying approach.",
-      "id": "burrow-0559",
-      "date": "2026-11-17"
-    },
-    {
-      "topic": "ai-orchestration",
-      "topicLabel": "AI Systems",
-      "type": "practice",
-      "hook": "An agent grading its own work shares its own blind spots.",
-      "body": "When the same context writes and reviews code, the reviewer inherits every assumption, misread requirement, and rationalization the writer built up. It tends to approve what it already believes. A stronger pattern is a **verifier in a fresh context** that receives only the spec and the output, never the reasoning that produced it. It must rediscover the facts, so errors in the original path do not carry over. Add executable checks (tests, schema validation, diffs) before any model judgment, and let the model judge only what code cannot.",
-      "depth": "The cost is an extra call and a lost-context risk if the spec is vague. Treat disagreement between writer and verifier as the signal: route those cases to a human or a third pass, not to a tie-break by the writer.",
-      "id": "burrow-0560",
-      "date": "2026-11-17"
     }
   ]
 }
