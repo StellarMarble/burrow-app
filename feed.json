@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "cards": [
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "callback",
+      "hook": "Recall it: what turns a holdout set into training data?",
+      "body": "Think of the last time you tweaked a filter after seeing holdout results. No code trained on that data, yet something leaked. The answer: **the holdout stops being independent once its result changes your next choice**. Each cycle of look, adjust, look fits the data through your own judgment. The fix is a pre-committed look budget, with each look treated as a multiple-testing trial and deflated accordingly. When the budget is spent, that slice is training data, and only fresh bars can give you an honest out-of-sample number.",
+      "depth": "Few quants count their peeks, so the nominal holdout Sharpe quietly becomes an in-sample number. Log every look with a timestamp. If you cannot say how many times you looked, assume more than ten and deflate to match. Better still, keep a second sealed set that is touched exactly once, at the very end.",
+      "id": "burrow-0681",
+      "date": "2026-12-12"
+    },
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Index skew is steeper than its constituents' skew.",
+      "body": "An index's variance is its constituents' variances plus their correlations. In a crash, correlation climbs toward one, so index realized vol spikes harder than the average stock's. Index puts price that tail, which is why index skew runs steeper than single-name skew. Dispersion desks sell index vol and buy constituent vol, harvesting the fact that **implied correlation usually exceeds realized correlation**. It is the same hedger demand behind the crash-insurance premium, expressed through the correlation channel.",
+      "depth": "Dispersion is short correlation, so it bleeds exactly when everything sells off together. It looks like steady carry until correlation jumps toward one. Size it as short tail risk, and remember that vega-neutral legs do not make the trade correlation-neutral.",
+      "id": "burrow-0682",
+      "date": "2026-12-12"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "Training was fair use. Acquisition was the problem.",
+      "body": "In June 2025, Judge Alsup in Bartz v. Anthropic held that training on lawfully acquired books was fair use and called it highly transformative. But downloading pirated copies to build a permanent central library was not excused by that finding. The case then reportedly settled for about 1.5 billion dollars, roughly 3,000 dollars per work. The practical lesson for diligence: **provenance of the dataset, not the act of training, became the liability driver**. Ask where every corpus came from and whether copies were retained.",
+      "depth": "Kadrey v. Meta, decided days later by Judge Chhabria, also favored the defendant, but on a thin record, and he flagged market harm as the argument that could win with better evidence. Two district rulings bind no one. Expect acquisition and retention to be pleaded first in the next case.",
+      "id": "burrow-0683",
+      "date": "2026-12-12"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "mechanism",
+      "hook": "Averaging forecasters makes the crowd too timid.",
+      "body": "In the Good Judgment Project tournaments, researchers found that when forecasters hold partly independent information, the simple average is underconfident. Each person saw only a slice of the evidence, so the combined evidence is stronger than any single estimate implies. Pushing the aggregate away from 50 percent, called **extremizing**, improved accuracy. The condition matters: it works when information is diverse. If everyone read the same headlines, extremizing counts one signal several times and makes the forecast worse.",
+      "depth": "Try it when you combine several independent reads on one trade or one case outcome. Ask first whether the sources saw different evidence or just shared a common feed. Diverse inputs justify a bolder number than the average. Shared inputs do not.",
+      "id": "burrow-0684",
+      "date": "2026-12-12"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Eating delays lisdexamfetamine's peak, not its total dose.",
+      "body": "The prescribing information reports that food delays the peak of the active amphetamine by roughly an hour, but does not change total exposure. The drug is the same either way, only the timing of onset shifts. That matters during titration, when you are judging each dose by how it feels. If breakfast time and size swing from day to day, onset swings with them, and you cannot separate a dose effect from a meal effect. **Keep breakfast timing roughly constant** while you titrate, and log onset against it.",
+      "depth": "Bring the log to your prescriber instead of a vague impression. A line like 'dose X, ate at 7:30, focus started about 9:00' gives them real data. Do not change your eating pattern to chase effects without asking them first.",
+      "id": "burrow-0685",
+      "date": "2026-12-12"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "Audit trick: diff two consecutive requests and find the first differing byte. Everything before it is cacheable. Anything surprising at that position is your bug.",
       "id": "burrow-0570",
       "date": "2026-11-19"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "callback",
-      "hook": "Recall it: what does a box spread actually price?",
-      "body": "Hint: the package pays the strike width at expiry, whatever the underlying does. A guaranteed future payoff has a price today, and that price is the discounted value of the width. So the box is **a pure interest rate instrument**. Buy it and you lend. Sell it and you borrow at the implied rate. The question is never direction. It is whether the implied rate beats your alternative, such as T-bills or your broker's margin rate.",
-      "depth": "It matters again before you use a box as cheap financing. The clean version is European-style, cash-settled index options. On American-style options, early exercise of a leg can break the guaranteed payoff. Compare the implied rate to Treasury bills first, and check the fills, because bid-ask costs on four legs eat into a rate difference fast.",
-      "id": "burrow-0561",
-      "date": "2026-11-18"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "frontier",
-      "hook": "AB 2602 voids vague replica clauses unless the performer had counsel.",
-      "body": "California's AB 2602, effective January 1, 2025, makes a contract provision unenforceable if it lets a party create a digital replica in place of work the individual would otherwise have performed. Two conditions trigger that result together. The clause lacks **a reasonably specific description of the intended uses**, and the individual was not represented by counsel or a union whose agreement addresses the point. The common error is treating counsel as a magic safe harbor. Representation only saves a clause that is also specific. Boilerplate that says 'all media, now known or later devised' fails on the first prong whoever sat across the table.",
-      "depth": "Drafting move: list the project, the permitted uses and the term of the replica use, and tie any expansion to a separate signed consent. For talent-side review, the union route depends on what the collective bargaining agreement actually says about replicas, not on the mere fact of membership.",
-      "id": "burrow-0562",
-      "date": "2026-11-18"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "mechanism",
-      "hook": "A Brier score punishes confident misses four times harder than shrugs.",
-      "body": "The Brier score is the squared gap between your forecast probability and the outcome, coded 1 or 0. A 100% forecast that misses costs 1.0. A 70% forecast that misses costs 0.49. A 50% forecast costs 0.25 either way, so the confident miss is **four times as expensive as a shrug**. The rule is proper, which means your expected score is best when you report your true belief. Shading toward certainty to sound decisive is a measurable loss, not a style choice. Your options book already runs on this logic: overstated confidence is just an oversized position.",
-      "depth": "Log every forecast with a probability, then average the score by confidence bucket. The Murphy decomposition splits the result into calibration and resolution. Calibration is whether your 70s happen 70% of the time. Resolution is whether you separate likely from unlikely at all. Fixing calibration is easy, resolution is the real skill.",
-      "id": "burrow-0563",
-      "date": "2026-11-18"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "Coming to America grossed roughly $288 million and reported a loss.",
-      "body": "Art Buchwald sued Paramount over the 1988 film, which was based on his treatment. He was owed a share of net profits, and the studio's books reportedly showed a net loss of about $18 million. In 1990 a Los Angeles judge found the net profit formula **unconscionable** under the contract. The mechanism was never mystery. Distribution fees, overhead charges and interest on the negative cost came off the top, in the studio's own accounting. The studio then settled instead of appealing, so the ruling set no appellate precedent.",
-      "depth": "The rhyme: the ruling is why talent lawyers moved to gross participations, rolling breakpoints and audit rights, and why net definitions stayed contested. Studios did not stop defining profit. The market priced the definition into the deal instead of the court striking it down.",
-      "id": "burrow-0564",
-      "date": "2026-11-18"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Park intrusive tasks on paper so inhibition is not the filter.",
-      "body": "Mid-task, an urge arrives: check that email, fix that setting, text that person. Each one forces you to suppress a response, and suppression is exactly the inhibitory work an ADHD brain pays for heavily. The move is **a parking list**: a pad or note open beside you, where each intrusion gets one line and zero action. That turns suppress it into defer it with a guarantee, which is cheaper. Plan-making has been reported to reduce intrusive thoughts about unfinished goals. Keep the list where your eyes already are, and process it at a fixed break.",
-      "depth": "Test the list by the end of the day. If you act on most items anyway, the break is too far away, so shorten the interval. If you never open the list, it has become a graveyard, so give it a daily review slot and delete items older than a week.",
-      "id": "burrow-0565",
-      "date": "2026-11-18"
     }
   ]
 }
