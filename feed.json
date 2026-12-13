@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "A dispersion trade is short correlation, not short volatility.",
+      "body": "A dispersion trade sells index options and buys options on the constituents. It looks like a volatility bet, but index variance is a weighted sum of single-stock variances plus a correlation term. Match the vega and **you are short implied correlation**. You collect when stocks move independently and the index stays calm. In a crash, correlations jump toward one, the index realizes far more than its implied variance, and the short index leg bleeds faster than the long single-stock legs offset it. The edge exists because index implied correlation has usually priced above what is later realized.",
+      "depth": "Index variance = sum of w_i w_j sigma_i sigma_j rho_ij. Whether you weight the legs by vega or by variance changes your residual exposure to single-name dispersion and to the correlation level itself, so the sizing choice is part of the trade.",
+      "id": "burrow-0686",
+      "date": "2026-12-13"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "practice",
+      "hook": "Pick the plateau, not the peak, of your parameter sweep.",
+      "body": "When you sweep a lookback or threshold, the best cell on the heatmap is partly noise. A real edge degrades gracefully as parameters move, so its neighbors look similar. A fluke is a spike surrounded by mediocrity. Smooth the surface by averaging each cell with its neighbors, then choose the **center of the broadest plateau** instead of the maximum. You give up a little in-sample Sharpe and gain a parameter that survives small regime shifts. If a one-step change in lookback halves your result, you probably found noise.",
+      "depth": "Count the whole sweep toward your trial total, since every cell is a test for multiple-testing purposes. A plateau is evidence of robustness, not proof of edge: a shared bias such as look-ahead can produce a broad, smooth, and entirely fake plateau.",
+      "id": "burrow-0687",
+      "date": "2026-12-13"
+    },
+    {
+      "topic": "hollywood-history",
+      "topicLabel": "Hollywood History",
+      "type": "history",
+      "hook": "Coming to America grossed $288 million and showed a loss.",
+      "body": "In Buchwald v. Paramount, the 1990 trial court found Paramount's net-profit definition unconscionable given its overhead and interest charges. Coming to America grossed roughly $288 million worldwide, yet the studio reported a net deficit of about $18 million. The lesson was not that studios lie. It was that **the definition is the deal**. Net points were a contract term that studio accounting could legally drive to zero. Talent responded by pushing for gross participations, first-dollar breakpoints, and fixed bonuses, which moved the fight from percentages to definitions.",
+      "depth": "The ruling turned on unconscionability, not fraud, and the case then settled, leaving it a trial-court decision rather than appellate precedent. The disputed levers were mainly distribution fees, overhead, and interest on negative cost.",
+      "id": "burrow-0688",
+      "date": "2026-12-13"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Show elapsed time as a shrinking wedge, not digits.",
+      "body": "Time blindness is a measured deficit: adults with ADHD tend to do worse on time estimation and reproduction tasks. You cannot willpower a perceptual gap, so move the clock outside your head. Use a countdown that shows remaining time as a **shrinking colored wedge**, not digits. Digits require you to read, compute, and compare; a wedge is perceived at a glance. Set it for the first block only, 25 minutes, and start it before you open the task. The move converts an internal estimate you are bad at into an external signal you only have to notice.",
+      "depth": "A physical timer on the desk also removes a switching cost, since a phone timer lives on the same device as every distraction. For a week, log predicted versus actual task time to see how far off your estimates run, and recheck as your dose settles.",
+      "id": "burrow-0689",
+      "date": "2026-12-13"
+    },
+    {
+      "topic": "ai-orchestration",
+      "topicLabel": "AI Systems",
+      "type": "practice",
+      "hook": "Hand the reviewer agent your code, not your conclusion.",
+      "body": "If you tell a verifier 'I think this is correct, check it,' you have set its prior. Models tend to agree with the framing they are handed, so the review turns into confirmation. Give the reviewer the artifact and the spec, and ask for **defects ranked by severity** without revealing your verdict. Better still, run two reviewers with different framings and compare. Disagreement between them is information, and agreement on a specific defect is a cheap signal worth acting on.",
+      "depth": "Withholding context has a cost, because the reviewer cannot know intent. Pass the spec and acceptance criteria, not your reasoning for why it passes. Fresh context per reviewer also avoids inheriting the assumptions baked into the build session.",
+      "id": "burrow-0690",
+      "date": "2026-12-13"
+    },
     {
       "topic": "backtest-lab",
       "topicLabel": "Backtest Lab",
@@ -1151,56 +1201,6 @@
       "depth": "This matters again at the moment you set your next opening ask. Pick a comp-based figure and attach its basis in one sentence. A precise number with no stated source can read as fiction, and then the anchor weakens.",
       "id": "burrow-0575",
       "date": "2026-11-20"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "A variance swap is a strip of options weighted 1/K squared.",
-      "body": "The replication of a variance swap holds options across every strike, each weighted by **one over strike squared**. That weighting gives constant dollar gamma as spot moves, which is why the payoff tracks realized variance cleanly. It also means far OTM puts carry enormous weight relative to their price. Under a steep index skew, the fair variance strike lands well above the at-the-money implied vol. So when you compare ATM implied to your forecast of realized vol, you are measuring the wrong gap. The swap strike embeds the whole left tail, and that is much of what the variance premium pays you for.",
-      "depth": "Practical check: the gap between the variance swap strike and ATM implied is a rough read on how much skew the market is charging. A flat-skew name has a strike near ATM; a crash-prone index sits several vol points above.",
-      "id": "burrow-0566",
-      "date": "2026-11-19"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "practice",
-      "hook": "Every peek at your holdout set spends it.",
-      "body": "A holdout only works if you look **once**. The moment a bad holdout result sends you back to tweak the rules, the holdout has become training data, and your final number is selected for looking good on it. Ten iterations against the same slice is ten tries at a lucky draw. The fix is procedural, not statistical: freeze the strategy, run the untouched period a single time, and accept the answer. If you must iterate, use walk-forward windows so each test period is genuinely new, and log every variant you tried so you can deflate the result honestly.",
-      "depth": "A cheap discipline: keep the most recent 12 to 24 months in a file you cannot open without committing the code first. Counting your looks is the first input to any multiple-testing correction.",
-      "id": "burrow-0567",
-      "date": "2026-11-19"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Caffeine and lisdexamfetamine stack on the same cardiovascular load.",
-      "body": "Both are sympathomimetic, so each raises heart rate and blood pressure, and the effects are **additive, not separate**. A large coffee on top of a morning dose can read as the medication being too strong, when the dose is fine and the stack is the problem. The concrete move during titration: hold caffeine constant in timing and amount, so any change you notice can be attributed to the dose change. Change one variable per step. Pair that with your Oura resting heart rate and you have a clean signal instead of a muddle.",
-      "depth": "Bring the caffeine log to the prescriber with your heart rate data. They can only adjust the dose sensibly if the other stimulant in the system is a known, steady quantity.",
-      "id": "burrow-0568",
-      "date": "2026-11-19"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "insight",
-      "hook": "Two underwriters at one insurer differed by roughly 55 percent.",
-      "body": "In the audit behind Kahneman's book Noise, an insurer's underwriters priced the same case, and the median gap between two of them was **reportedly about 55 percent**. Executives had guessed around 10 percent. Nobody was biased in a consistent direction; the judgments simply scattered. That is noise, and unlike bias it hides because no single decision looks wrong. The same structure sits inside settlement valuations, deal pricing and your own trade sizing on different days. The remedy is not wisdom but procedure: independent estimates first, then average, and score each factor separately before forming the overall judgment.",
-      "depth": "Kahneman, Sibony and Sunstein call this a mediating assessments protocol. Rate each dimension on its own, defer the gut call until the end, and the scatter shrinks.",
-      "id": "burrow-0569",
-      "date": "2026-11-19"
-    },
-    {
-      "topic": "ai-orchestration",
-      "topicLabel": "AI Systems",
-      "type": "mechanism",
-      "hook": "Prompt caching rewards stable prefixes; put volatile content last.",
-      "body": "Caching matches on an **exact prefix** of the prompt. Put a timestamp, a user name or a freshly retrieved document at the top, and every token after it misses the cache. Order matters: system instructions, tool definitions and long reference material first, then conversation history, then the per-request variable parts. Cached reads are billed at roughly a tenth of base input price on Anthropic's API, and they cut latency too. For an agent that loops through dozens of tool calls on a growing context, a stable prefix is often the largest single cost lever you control.",
-      "depth": "Audit trick: diff two consecutive requests and find the first differing byte. Everything before it is cacheable. Anything surprising at that position is your bug.",
-      "id": "burrow-0570",
-      "date": "2026-11-19"
     }
   ]
 }
