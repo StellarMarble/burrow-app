@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Theta is just gamma's price, in dollars per day.",
+      "body": "For a delta-hedged option, theta is roughly minus half of gamma times spot squared times variance, with rates ignored. The two are one trade seen from opposite ends. If you are long gamma, you pay theta every day and earn it back only when spot moves more than implied volatility divided by the square root of 252. At 16 implied vol that is about a 1.0% daily move. **Theta is the breakeven move, priced in advance.**",
+      "depth": "The identity falls out of the Black-Scholes PDE: theta + r*S*delta + 0.5*sigma^2*S^2*gamma = r*V. For a hedged position at zero rates it collapses to the form above. With discrete hedging you collect gamma P&L on squared moves between rebalances, so the realized path matters, not just the terminal spread.",
+      "id": "burrow-0696",
+      "date": "2026-12-15"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "insight",
+      "hook": "Superforecasters update often and in small steps.",
+      "body": "In Tetlock's forecasting tournaments, the best forecasters did not just start closer to the truth. They **updated often and in small increments**, nudging a 60% to 64% as news arrived rather than lurching to 85%. Granularity also seemed to matter: in follow-up work, rounding forecasts into fewer probability bins degraded accuracy, so the gap between 62% and 65% can carry real signal. Big jumps usually mean you overreacted to the last datapoint or anchored too hard before it.",
+      "depth": "Practical version: log each forecast with a date, change it only when a specific new fact arrives, and write down the fact. Reviewing the log shows whether your revisions move toward the outcome or just track the news cycle. Any update you cannot attach to a named fact is mood, and mood is noise.",
+      "id": "burrow-0697",
+      "date": "2026-12-15"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "mechanism",
+      "hook": "Amphetamine releases dopamine; methylphenidate only blocks its cleanup.",
+      "body": "Both drug classes raise synaptic dopamine and norepinephrine, but by different routes. Methylphenidate blocks the transporters that clear them. Amphetamine, which lisdexamfetamine becomes after conversion in the blood, is also a transporter substrate: it enters the neuron and drives **reverse transport, releasing transmitter** out of the cell, partly through TAAR1 and VMAT2 effects. Different mechanisms are why a poor response or bad side effects on one class do not reliably predict the other.",
+      "depth": "This is why switching class is a standard move when titration stalls, not a verdict on you or the first drug. Keep a dated log of dose, onset, duration, and side effects so the prescriber conversation runs on data. The decision stays with your prescriber.",
+      "id": "burrow-0698",
+      "date": "2026-12-15"
+    },
+    {
+      "topic": "ai-orchestration",
+      "topicLabel": "AI Systems",
+      "type": "practice",
+      "hook": "Your tool descriptions are prompts, but most read like docs.",
+      "body": "A model chooses tools by reading their names, descriptions, and parameter schemas, so those strings are **prompts, not documentation**. Two tools that both sound like search will get confused. Write each description as a routing rule: when to call it, when not to, and what it returns. Make error messages instruct the next step ('no match; try list_files first') rather than dumping a stack trace. Then check your logs: every mis-routed call is a description bug you can often fix in one line.",
+      "depth": "Cheap eval: build ten tasks where the right tool is unambiguous to you, run them, and count wrong first picks. Merge tools whose boundaries you cannot explain in one sentence; fewer, sharper tools beat a large menu. Rerun the ten after every description edit to catch regressions elsewhere.",
+      "id": "burrow-0699",
+      "date": "2026-12-15"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "insight",
+      "hook": "Earnouts price disagreement, then litigate it.",
+      "body": "An earnout exists because buyer and seller disagree about the forecast, and the contract lets both be right. But it swaps a pricing dispute for an **operating-control dispute**: the buyer runs the business after closing, and the seller's payout depends on choices the buyer makes. Expect fights over cost allocation, efforts covenants, and diverted opportunities. Revenue or unit metrics are harder to manipulate than profit metrics. If profit is unavoidable, fix the allowed overhead allocations in the agreement itself.",
+      "depth": "Three protections sellers should price in: negative covenants on the business (no diverting sales to affiliates), acceleration on sale or change of control, and audit rights with cost-shifting. Hollywood back-end definitions are the same fight in a different costume. Each protection converts a later lawsuit into a term you can read now.",
+      "id": "burrow-0700",
+      "date": "2026-12-15"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "It matters again for any system you tweak after an outlier. A strategy changed after its worst month will usually look better next month, whether or not the change helped. Judge the change against a control or a longer sample.",
       "id": "burrow-0585",
       "date": "2026-11-22"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Vega grows with the square root of time, not linearly.",
-      "body": "Black-Scholes vega is S times the normal density at d1 times the square root of T. So a one-year option carries roughly **twice the vega of a three-month option** at the same strike, not four times. That is why a calendar spread is a bet on forward variance, and why front-month vol swings far harder than back-month vol while your back-month P&L moves with the slow parallel shifts. Size vega by expiry bucket, or you will think you are flat when you are long the term structure.",
-      "depth": "Vega also peaks near the money and decays in the wings, so a spot move quietly changes your vega without any trade. Vol-weighted or sqrt(T)-normalized vega lets you compare buckets on equal footing. This is also why the vol surface moves more in front tenors.",
-      "id": "burrow-0576",
-      "date": "2026-11-21"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "insight",
-      "hook": "Once you know the outcome, you misremember your own forecast.",
-      "body": "In Fischhoff's 1975 hindsight studies, people told an event happened rated it as **more predictable than people who were not told**. The follow-up with forecasts of Nixon's 1972 trips showed the same drift in recalled predictions: participants misremembered their own earlier probabilities toward what actually happened. The practical cost is that your review of a trade or a negotiation quietly rewrites what you believed beforehand, so you learn the wrong lesson from noise.",
-      "depth": "The fix is mechanical: write the probability and the reasoning before the outcome, timestamped. Then grade the record, not your memory. A decision journal works only if entries are made ex ante and never edited.",
-      "id": "burrow-0577",
-      "date": "2026-11-21"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Delay discounting runs steeper in ADHD, so shorten the reward lag.",
-      "body": "On average, people with ADHD discount delayed rewards more steeply, so a payoff next week barely registers against a distraction available now. Willpower is a poor counter. The move is to **attach an immediate reward to the start of the task**, not its completion: a specific podcast, coffee, or playlist allowed only during the first 10 minutes of the dreaded work. You are shrinking the gap between action and payoff instead of trying to feel the far one harder.",
-      "depth": "Pair it with a visible finish line. Immediate, small, reliable beats large and late. Reserve the reward strictly for the task, or it stops discriminating and the contingency dies within a couple of weeks.",
-      "id": "burrow-0578",
-      "date": "2026-11-21"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "Fin-syn's sunset let networks buy studios within two years.",
-      "body": "The FCC adopted the financial interest and syndication rules in 1970 to stop networks from owning the shows they aired and profiting from reruns. They were relaxed in 1991 and **fully sunset in 1993-1995**. In 1995 both Disney's deal for Capital Cities/ABC and Westinghouse's deal for CBS were announced. Once a network could own its content, the economic logic of vertical integration took over fast. The same pattern ran after the Paramount decrees fell: remove the structural wall and the industry re-consolidates around whoever controls both pipe and content.",
-      "depth": "The rules were meant to protect independent producers, and they did seed the syndication boom of the 1970s and 80s. The rhyme today is streamers acting as networks and studios at once.",
-      "id": "burrow-0579",
-      "date": "2026-11-21"
-    },
-    {
-      "topic": "ai-orchestration",
-      "topicLabel": "AI Systems",
-      "type": "insight",
-      "hook": "A subagent's real product is the context it throws away.",
-      "body": "The point of delegating is not parallelism, it is **context isolation**. A subagent can read forty files, run dead-end searches, and burn 100k tokens, then return a 300-word conclusion. Your main thread keeps only the conclusion, so its window stays clean and its attention stays sharp. If the subagent returns raw dumps, you paid for isolation and then imported the clutter anyway. Design the return contract first: what question, what shape of answer, what level of evidence.",
-      "depth": "The failure mode is the lossy summary: the subagent drops the one detail you needed. Ask for claims paired with file paths or sources, so the parent can spot-check cheaply instead of re-reading everything.",
-      "id": "burrow-0580",
-      "date": "2026-11-21"
     }
   ]
 }
