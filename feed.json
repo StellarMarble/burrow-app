@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Hard-to-borrow stocks price the borrow fee into put-call parity.",
+      "body": "Put-call parity says C - P = PV(F - K), and the forward F is not just spot plus interest. On a hard-to-borrow stock, whoever holds the shares can lend them out and earn a **borrow fee**, so the market-implied forward sits below the carry-only forward. Calls get cheaper and puts richer at every strike. At a 10 percent annualized borrow, a three-month forward is roughly 2.5 percent lower. Read naively, that looks like bearish put skew and a fat implied-vol gap between puts and calls. It is not a view. It is rent on the shares, embedded in the options.",
+      "depth": "Back out the implied borrow with b ≈ r - ln(F/S)/T, using the forward from at-the-money call-put parity, net of dividends. Compare it to your broker's quoted rate. A gap means either a squeeze priced in or early-exercise noise on American puts. Clean the forward before you read any skew as sentiment.",
+      "id": "burrow-0691",
+      "date": "2026-12-14"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "callback",
+      "hook": "Recall it: what two steps stop overlapping labels leaking?",
+      "body": "Picture a 10-day forward return label, where neighboring samples share most of their outcome window. Random k-fold lets a sample's overlapping twin sit in the test set. Two fixes, in order. First drop every training sample whose label window overlaps the test fold. Then drop a buffer right after it. That is **purge, then embargo**. Expect your score to fall, and trust the lower number.",
+      "depth": "It matters again because every new label horizon quietly reopens the leak. A 20-day label needs a longer purge and embargo than a 5-day one. If your cross-validation code has no horizon parameter, it is probably leaking.",
+      "id": "burrow-0692",
+      "date": "2026-12-14"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "mechanism",
+      "hook": "Brier score rewards resolution, not just calibration.",
+      "body": "The Murphy decomposition splits the Brier score into three parts: reliability, resolution, and uncertainty. Score = reliability - resolution + uncertainty. Reliability is your miscalibration, and lower is better. **Resolution** is how far your forecasts move away from the base rate in the right direction. Uncertainty is the base rate times one minus the base rate, fixed by the questions, not by you. A forecaster who always states the base rate is perfectly calibrated and has zero resolution. Being right about the average is not skill. Skill is separating the cases.",
+      "depth": "Benchmark yourself against base rate times one minus base rate. On a 10 percent event, always saying 10 percent scores 0.09. If your Brier on those questions is near 0.09, you are adding no information, however well calibrated the chart looks.",
+      "id": "burrow-0693",
+      "date": "2026-12-14"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Place the reminder at the point of action, not in an app.",
+      "body": "An intention formed now has to fire later. That is prospective memory, and a time-based alarm leans on self-monitoring, which is the weak link in ADHD. An app reminder also adds a second task: opening the app and decoding what it means. Barkley's remedy is the **point of performance**: put the cue where the behavior happens. Leave the medication on the coffee maker. Put the contract folder on the keyboard. Park the return package in front of the door. The environment triggers the action, so no memory is needed.",
+      "depth": "Audit your last three missed intentions. Ask where you physically were when the reminder fired, and where the action had to happen. If those places differ, move the cue, not the alarm. Make the object itself the reminder.",
+      "id": "burrow-0694",
+      "date": "2026-12-14"
+    },
+    {
+      "topic": "story-craft",
+      "topicLabel": "Story Craft",
+      "type": "practice",
+      "hook": "In audio, a listener cannot reread, so plant the clue twice.",
+      "body": "Print readers can flip back. Listeners get one pass at the speed you set, and working memory holds only a few items before new ones push old ones out. So a plot-critical fact needs **redundancy by design**. Plant it once in dialogue, then again in a different form: a sound cue, an object handled, a character repeating it wrongly. Then pay it off. Radio dramatists have long worked this way. The repetition feels like texture to the ear, not padding, because each pass changes shape.",
+      "depth": "Mark the three facts your listener must hold at the climax. For each, find two earlier moments, in different channels, where it appears. If one fact has only a single mention, expect it to be lost when it matters.",
+      "id": "burrow-0695",
+      "date": "2026-12-14"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "The failure mode is the lossy summary: the subagent drops the one detail you needed. Ask for claims paired with file paths or sources, so the parent can spot-check cheaply instead of re-reading everything.",
       "id": "burrow-0580",
       "date": "2026-11-21"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Standard SPX monthlies settle on Friday's opening prints, not the close.",
-      "body": "Standard SPX monthly options expire on the third Friday but stop trading Thursday. They settle to the **Special Opening Quotation**, computed from the opening prices of each index component. Weeklies and the SPXW series settle to the closing value instead. A component that opens late can leave the SOQ stale relative to the live market. The trap: you hold through Thursday's close thinking Friday still offers hedging time, but your final P&L is fixed by an opening print you cannot trade. Check the root symbol before you roll. SPX and SPXW can share a strike and an expiration date and still settle differently.",
-      "depth": "The risk lives in the overnight gap. Between Thursday's close and Friday's open the index can move, and a short gamma position has no exit. Many traders who hold into expiry prefer PM-settled SPXW to remove that gap. Confirm settlement terms in the Cboe contract specifications.",
-      "id": "burrow-0571",
-      "date": "2026-11-20"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "mechanism",
-      "hook": "Shuffle returns and you destroy the volatility clustering that matters.",
-      "body": "Shuffling daily returns to build confidence intervals assumes each day is independent. Real returns are not: volatility clusters, and bad days arrive in bunches. An iid shuffle scatters the clusters, so simulated drawdowns come out **too shallow and too short**. The fix is a block bootstrap, which resamples contiguous chunks of days, often 20 to 60, so clustering survives inside each block. Politis and Romano's stationary bootstrap randomizes block length to avoid edge artifacts. Run both on your strategy. If the 95th percentile drawdown grows materially under blocks, the shuffle was flattering you.",
-      "depth": "Block length is a judgment call: too short and you lose the dependence, too long and you have few independent blocks to resample. Try several lengths and report the spread. Blocks still cannot create regimes your sample never contained.",
-      "id": "burrow-0572",
-      "date": "2026-11-20"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Interruptions flush working memory; write the resume note before you switch.",
-      "body": "Gloria Mark's workplace research reported roughly 23 minutes to return to an interrupted task, though part of that is detours through other work. The mechanism is working memory: it holds only a few items, and a context switch **flushes the live thread** unless it is stored somewhere. Before any switch, write a three-part resume note: goal, last result, next action. Then re-entry is reading, not reconstructing. Reconstruction is where activation threshold bites hardest, because restarting from a blank state means restarting without a cue.",
-      "depth": "Keep one note file per project, newest entry on top. For interruptions you cannot predict, a pinned note on your phone takes ten seconds. The test: could someone else resume your work from the note? If not, it is too vague.",
-      "id": "burrow-0573",
-      "date": "2026-11-20"
-    },
-    {
-      "topic": "story-craft",
-      "topicLabel": "Story Craft",
-      "type": "practice",
-      "hook": "Every scene must turn a value from positive to negative, or back.",
-      "body": "Robert McKee's test in Story: a scene earns its place only if the value at stake changes charge between the first beat and the last. Safe becomes threatened. Trusted becomes betrayed. If the character exits a scene in the same condition they entered, nothing happened, however good the dialogue sounds. For audio fiction, run the check in the edit: write a plus or minus for the protagonist's situation on entry, then on exit. **No flip, no scene.** Cut it, merge it into its neighbor, or add the turn.",
-      "depth": "Listeners have no page to skim, so a flat scene costs more in audio than in print. A turn does not need to be loud. A single line that reverses what the listener believed counts, as long as the charge actually changes.",
-      "id": "burrow-0574",
-      "date": "2026-11-20"
-    },
-    {
-      "topic": "deal-craft",
-      "topicLabel": "Deal Craft",
-      "type": "callback",
-      "hook": "Recall it: why does a precise first offer anchor harder than a round one?",
-      "body": "Think about what a counterparty infers when they see 4.85 million versus 5 million. One of those numbers looks like it came from a spreadsheet. The answer: a precise figure signals **detailed analysis behind the number**, so the other side adjusts less from it. A round number reads as a placeholder to haggle around. Mason, Lee, Wiley and Ames reported this effect in 2013. Your move is to open with a number that looks derived, and to say what it is derived from.",
-      "depth": "This matters again at the moment you set your next opening ask. Pick a comp-based figure and attach its basis in one sentence. A precise number with no stated source can read as fiction, and then the anchor weakens.",
-      "id": "burrow-0575",
-      "date": "2026-11-20"
     }
   ]
 }
