@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "callback",
+      "hook": "Recall it: when does a short call get assigned early?",
+      "body": "You hold a short deep-ITM call on a stock about to go ex-dividend. Early assignment is not random, and the long side is not being generous or sloppy. Before you check the chain, name the single quantity that decides whether the holder exercises tonight, and the number it must be compared against. Then name the second condition that makes the exercise rational on the ex-date itself, not the day before. Answer in two lines, then open the depth.",
+      "depth": "Extrinsic value of the call (roughly time value net of carry) must fall below the upcoming dividend. Exercise the day before ex-date captures the dividend. Deep ITM, low extrinsic value and high dividend is the classic trigger. Check extrinsic every ex-date week.",
+      "id": "burrow-0706",
+      "date": "2026-12-19"
+    },
+    {
+      "topic": "market-history",
+      "topicLabel": "Market History",
+      "type": "history",
+      "hook": "XIV died because its own prospectus had a trigger.",
+      "body": "On February 5, 2018, the VIX roughly doubled in a day. XIV, an exchange-traded note that held inverse short-term VIX futures exposure, fell about 96% after hours. That was not just a bad trade. The note's terms let the issuer, Credit Suisse, accelerate it if the indicative value dropped more than 80% in a single day. It did, and the issuer announced it would **terminate the note**. Holders who thought they owned a dip-buying opportunity discovered they held a contract with an off switch.",
+      "depth": "The lesson is structural: leveraged and inverse products carry issuer-written termination clauses that act like a knock-out barrier. Read the acceleration event definition before you size the position. Volume was never the risk. The paper was.",
+      "id": "burrow-0707",
+      "date": "2026-12-19"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "A cloned voice isn't copyright infringement. It's still actionable.",
+      "body": "Practitioners keep framing voice-clone claims as copyright claims, and that is where they lose. In Lehrman v. Lovo (S.D.N.Y., 2025), voice actors alleged their recordings were used to build commercial voice products. As reported, the court trimmed the federal copyright and trademark theories tied to the voice itself, since a voice is not a copyrightable work. But the **state right of publicity and consumer-protection claims survived**. The live path for a voice is state law, not the Copyright Act.",
+      "depth": "Plead the publicity and deceptive-practices theories first, and keep any copyright claim narrowly on the specific recordings, not the sound of the voice. Verify the current procedural posture before relying on it.",
+      "id": "burrow-0708",
+      "date": "2026-12-19"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "mechanism",
+      "hook": "Ask for $4.85 million, not $5 million.",
+      "body": "A first offer anchors the whole negotiation, and its precision matters. In research by Mason and colleagues (2013), precise opening numbers pulled counteroffers closer to the anchor than round ones did. The proposed mechanism is signaling: a precise figure implies you did the homework, so the other side adjusts in finer steps and from a nearer starting point. Round numbers invite big, lazy concessions toward the middle. A **precise first number** reads as a calculation, not a wish.",
+      "depth": "Caveat: the effect is strongest when the number is plausibly justified. Pair the odd figure with one concrete reason, such as a comp or a cost line, or it reads as theater and loses the signal.",
+      "id": "burrow-0709",
+      "date": "2026-12-19"
+    },
+    {
+      "topic": "kid-development",
+      "topicLabel": "Little Humans",
+      "type": "insight",
+      "hook": "Conversational turns predict language better than word counts do.",
+      "body": "The common advice is to talk more to your kids, as if volume were the lever. In a 2018 study by Romeo and colleagues of children ages 4 to 6, the number of back-and-forth exchanges with adults tracked language scores and activity in language-related brain areas more closely than the raw count of adult words did. The signal was the **back-and-forth**, not the monologue. A narrated grocery trip adds words. A question the child answers, and you answer back, adds turns.",
+      "depth": "Caveat: it is correlational and from a specific age band, and some of the effect may reflect child temperament pulling in more turns. The practical move is cheap anyway: pause and wait for the reply, then build on it.",
+      "id": "burrow-0710",
+      "date": "2026-12-19"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "Normal diet shifts urine pH only modestly, so this is mostly a megadose issue. It still belongs in the same one-variable-at-a-time discipline as your caffeine log. Raise any supplement or antacid habit with your prescriber or pharmacist before you change the dose.",
       "id": "burrow-0595",
       "date": "2026-11-24"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Pin risk is an assignment problem you cannot hedge after the close.",
-      "body": "Say you are short a $100 put and the stock closes at $100.02. The put is out of the money, but holders can still submit exercise instructions after the bell. A bad after-hours headline can get it exercised anyway. You may learn on Monday that you own 100 shares per contract you thought had expired. Your Friday hedge looked flat, but your weekend exposure was a coin flip you could not see. **Pin risk is overnight delta you cannot hedge.** The fix is mechanical. Close or roll anything within pennies of the strike before the close, and give up the last nickel of premium to do it.",
-      "depth": "OCC exercise notices can be submitted until roughly 5:30 pm ET on expiration day, long after the closing print. Contrary-exercise instructions also mean that some in-the-money options lapse and some out-of-the-money ones get exercised. Cash-settled index options sidestep the problem, which is part of why index structures are popular for expiry management.",
-      "id": "burrow-0586",
-      "date": "2026-11-23"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "insight",
-      "hook": "Restated fundamentals quietly hand your backtest numbers nobody had yet.",
-      "body": "Many fundamentals databases store the latest restated figure, not the number first reported. Test a 2012 signal on that column and you are trading data that was not public until 2013. **Point-in-time data** keyed to the filing date fixes the restatement problem, but not the lag. A quarter ending March 31 is not known until the filing lands weeks later. If your edge shrinks sharply when you delay the signal by a month, it was never an edge, just a peek.",
-      "depth": "A cheap diagnostic is to rerun the whole backtest with the signal lagged by one period, then two. A real effect decays gently with delay. A look-ahead artifact falls off a cliff. Run this before you spend any time on parameter tuning.",
-      "id": "burrow-0587",
-      "date": "2026-11-23"
-    },
-    {
-      "topic": "market-history",
-      "topicLabel": "Market History",
-      "type": "history",
-      "hook": "Niederhoffer sold puts that history said were free money.",
-      "body": "In 1997, Victor Niederhoffer's fund sold large quantities of far out-of-the-money S&P 500 put options. They had paid for years. On October 27, 1997, the index fell roughly 7 percent in a day amid the Asian crisis, and trading was halted. The puts moved deep into the money, margin calls followed, and his fund was reportedly wiped out. The track record of small wins is what made the size feel safe. **Selling tails is selling insurance with no ceiling on the loss**, and the pattern of steady wins is exactly what tempts you to scale up.",
-      "depth": "Reportedly it was margin, not the thesis, that ended it. Mark-to-market losses exceeded his equity before any reversion could pay him back. The market recovered much of the drop within days, which is the cruel part: he could have been right and still been liquidated.",
-      "id": "burrow-0588",
-      "date": "2026-11-23"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Log estimate versus actual for a week; apply your own multiplier.",
-      "body": "Time estimation and reproduction tasks show reliable deficits in ADHD in meta-analyses, so your gut forecast of how long something takes is a poor instrument. Do not try to fix the instrument. Calibrate it. Before each task, write your estimate. After it, write the actual time. After ten tasks, take the median ratio of actual to estimate and **multiply every future estimate by your own ratio**. The result is a personal correction factor, not a motivational trick. It changes what you do: you schedule fewer things, and deadlines stop surprising you.",
-      "depth": "Use the median, not the mean, because one runaway task will skew an average. Keep separate ratios for task types, such as drafting versus review, since the error is rarely uniform. Revisit the factor after titration settles, because medication can shift it.",
-      "id": "burrow-0589",
-      "date": "2026-11-23"
-    },
-    {
-      "topic": "deal-craft",
-      "topicLabel": "Deal Craft",
-      "type": "mechanism",
-      "hook": "Two MFNs that reference each other have no stable solution.",
-      "body": "Suppose two co-stars each hold a favored-nations clause pegged to the other's terms. Improve one deal by a dollar and the second MFN triggers, which then triggers the first. Without a carve-out, the bump loops until someone intervenes or a cap stops it. The usual fix is language that excludes **terms obtained through an MFN** from the comparison, so a bump cannot count as a benchmark. The point is that an MFN is only as stable as the clause defining what it compares against. Check that definition before you celebrate getting the MFN.",
-      "depth": "Other fixes include tiered ranking by billing position, a stated ceiling relative to the top-paid performer, or an express order of precedence between the clauses. If your client holds one of the MFNs, ask who else holds one and what it references.",
-      "id": "burrow-0590",
-      "date": "2026-11-23"
     }
   ]
 }
