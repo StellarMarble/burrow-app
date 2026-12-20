@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Half Kelly keeps 75% of the growth at half the risk.",
+      "body": "Full Kelly maximizes long-run log growth, but the ride is brutal. In the continuous approximation, growth at fraction f of Kelly is f(2-f) times the maximum, so half Kelly captures **75% of the growth with half the volatility**. The curve is flat near the top and lopsided: betting 2x Kelly drives growth to zero, while underbetting merely slows it. Your edge estimate is noisy and usually overstated, so the asymmetry matters more than the formula. Sizing below Kelly is cheap insurance against your own estimation error.",
+      "depth": "The practical read: if you think your edge is X but it is really X/2, betting full Kelly on X is effectively betting 2x Kelly, which earns nothing. Half Kelly on your estimate lands you at the true optimum in that case. The error is symmetric in your estimate but not in your payoff.",
+      "id": "burrow-0711",
+      "date": "2026-12-20"
+    },
+    {
+      "topic": "ai-media-law",
+      "topicLabel": "AI x Media Law",
+      "type": "frontier",
+      "hook": "AB 1836 gave dead performers' estates a replica veto.",
+      "body": "California's AB 1836, signed in 2024, amended the post-mortem right of publicity so that producing or distributing a **digital replica of a deceased personality** in an audiovisual work or sound recording needs consent from the rights holder. Statutory damages are the greater of $10,000 or actual damages. The common mistake is assuming the old post-mortem statute already covered this. It reached name and likeness use, but replicas of voice and image in new performances sat in a gap that this law closes.",
+      "depth": "Check the carve-outs before advising a clean no. Expressive uses such as documentary, news, parody, and fleeting or incidental use are excepted, and liability turns on whether the producer had reasonable knowledge the person was deceased. Pair it with AB 2602, which governs living performers.",
+      "id": "burrow-0712",
+      "date": "2026-12-20"
+    },
+    {
+      "topic": "story-craft",
+      "topicLabel": "Story Craft",
+      "type": "practice",
+      "hook": "A scene that changes nothing is a transition, not a scene.",
+      "body": "Test every scene with one question: what value is different at the end than at the start? Trust to suspicion, safety to danger, hope to dread. If the charge on the value is the same going out as coming in, the scene is **furniture, not story**. In audio this is brutal, because the listener has nothing to skim. Either make something turn, even slightly, or cut the scene down to a line of narration or a sound cue that carries the transition.",
+      "depth": "A fast edit pass: write the opening value and closing value in the margin of each scene, such as safe to exposed. Where the two match, cut or merge. Where scenes turn the same value in the same direction three times running, the middle one is usually redundant.",
+      "id": "burrow-0713",
+      "date": "2026-12-20"
+    },
+    {
+      "topic": "brain-science",
+      "topicLabel": "Brain & Focus",
+      "type": "mechanism",
+      "hook": "Alcohol falls you asleep faster, then taxes the second half.",
+      "body": "Alcohol is a sedative, so sleep onset often comes sooner. But as it is metabolized, sleep in the **second half of the night fragments**: REM is suppressed early, then rebounds in lighter, more broken sleep with more awakenings. Wearables typically show it too, as a higher nighttime resting heart rate and lower heart rate variability even after a modest drink. The effect scales with dose and with how close the drink is to bedtime, so timing earlier in the evening softens it but does not erase it.",
+      "depth": "If you want to test it on yourself, compare your Oura resting heart rate and HRV on matched nights, same bedtime and similar CPAP use, with and without a drink. One night is noise; a few weeks of paired nights is signal.",
+      "id": "burrow-0714",
+      "date": "2026-12-20"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "callback",
+      "hook": "Recall it: why do profit-based earnouts get litigated most?",
+      "body": "Think about who controls the inputs after closing. Revenue is hard to shade. Profit is revenue minus costs, and the buyer decides the costs. So the answer: **the buyer controls the denominator**. Overhead allocations, shared services charges, and spending timing all move profit without moving the business, and the seller has no vote. That is why disputes cluster there, and why the fix is to fix allowed allocations in the agreement itself or switch to revenue or unit metrics.",
+      "depth": "It matters again whenever you are on the seller side and the buyer proposes EBITDA. Ask for a defined schedule of permitted charges, an efforts covenant, and acceleration on a sale of the business, or move the trigger to a top-line metric.",
+      "id": "burrow-0715",
+      "date": "2026-12-20"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "The same pattern recurred with home video in the 1980s, when guilds accepted low video residual formulas, and again with streaming buyouts. The rhyme is that a new exhibition window's value is unknowable at signing, and the party giving up the perpetual right is usually the one who guesses low.",
       "id": "burrow-0600",
       "date": "2026-11-25"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Hedge twice as often and your replication error shrinks only 29 percent.",
-      "body": "Delta hedge a short option at N evenly spaced times. The standard deviation of your replication error then shrinks roughly with **one over the square root of N**. Hedging twice as often cuts it by about 29 percent, not half. You need four times the frequency to halve it. Transaction costs, meanwhile, grow roughly in line with N. So hedge frequency is a cost curve with an interior optimum, not a virtue to maximize. The error is also path dependent. Each interval contributes gamma times the gap between its realized and expected variance, so the damage concentrates near the strike close to expiry.",
-      "depth": "Leland's 1985 work handles costs by widening the volatility you price with. The practical version for a trader: rehedge on delta bands instead of the clock, so you trade only when tracking error has actually accumulated. Clock hedging pays costs in quiet tape and under-hedges in fast tape.",
-      "id": "burrow-0591",
-      "date": "2026-11-24"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "callback",
-      "hook": "Recall it: what happens to a holdout set once you peek?",
-      "body": "Hint: think about what you did after the first bad result. You went back and changed the rules. Answer: the holdout stopped being out of sample the moment it influenced a decision. It **became training data**, and your final number is now selected for looking good on that slice. Ten iterations against it is ten draws at a lucky result. The fix is procedural, not statistical: freeze the strategy, run the untouched period once, and accept whatever comes back. If you must keep iterating, use walk-forward windows so each test period is genuinely new.",
-      "depth": "This matters again because the leak is invisible in the code. Nothing in the backtest changes, only your behavior does. Keep a log of every variant you tried against any shared data, since that count is what you need later to deflate the result honestly.",
-      "id": "burrow-0592",
-      "date": "2026-11-24"
-    },
-    {
-      "topic": "ai-media-law",
-      "topicLabel": "AI x Media Law",
-      "type": "frontier",
-      "hook": "Fair use covered the training; the pirated library was the exposure.",
-      "body": "In Bartz v. Anthropic (N.D. Cal., June 2025), Judge Alsup held that training a model on lawfully acquired books was **exceedingly transformative fair use**. He also held that assembling a permanent central library from pirated copies was not excused by that purpose. That split moved the fight from what the model learned to how the data was obtained. A class was certified, and a settlement was reported in September 2025 at about $1.5 billion, roughly $3,000 per work across about 500,000 works. Practitioners advising on training-data deals should be asking for acquisition provenance, not just licenses to use.",
-      "depth": "A district court ruling binds no other court, and Judge Chhabria's contemporaneous Kadrey v. Meta decision reasoned differently on market harm. The durable lesson is diligence: warranties about how a dataset was sourced now carry more weight than warranties about what it is used for.",
-      "id": "burrow-0593",
-      "date": "2026-11-24"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "mechanism",
-      "hook": "Average forecasts, then extremize: the crowd's mean is too timid.",
-      "body": "When forecasters each hold partly independent information, the plain average of their probabilities **under-uses the combined evidence**. Each one shades toward the middle because each sees only a piece. Pool ten people who each lean 70 percent from different clues, and the justified aggregate is more confident than 70. The Good Judgment Project found that pushing the aggregate away from 50 percent improved accuracy on its tournament questions. The technique is a transform of the mean, not a new source of information, so it is cheap to apply.",
-      "depth": "The caveat is correlation. If forecasters read the same news and share the same blind spot, extremizing just amplifies a shared error. Use it when your sources are diverse, and not when they all trace back to one headline. The more independent the inputs, the harder you can push.",
-      "id": "burrow-0594",
-      "date": "2026-11-24"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Urine acidity changes how fast amphetamine leaves your body.",
-      "body": "Amphetamine is a weak base, and its renal clearance rises when urine is acidic and falls when it is alkaline. Product labeling for amphetamine drugs lists urinary acidifiers, such as large doses of ascorbic acid, as increasing excretion and lowering blood levels. Alkalinizers, such as sodium bicarbonate antacids, do the opposite. The concrete move during titration: **log vitamin C megadoses and antacids** alongside dose and caffeine. Otherwise a day that wears off early looks like a dosing problem when the cause was your supplement shelf.",
-      "depth": "Normal diet shifts urine pH only modestly, so this is mostly a megadose issue. It still belongs in the same one-variable-at-a-time discipline as your caffeine log. Raise any supplement or antacid habit with your prescriber or pharmacist before you change the dose.",
-      "id": "burrow-0595",
-      "date": "2026-11-24"
     }
   ]
 }
