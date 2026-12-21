@@ -1,6 +1,56 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "cards": [
+    {
+      "topic": "options-edge",
+      "topicLabel": "Options & Edge",
+      "type": "mechanism",
+      "hook": "Implied vol divided by 16 is the daily breakeven move.",
+      "body": "Annualized vol scales by the square root of time, and there are roughly 252 trading days, so the square root is about 15.9. A 16% implied vol means the market is pricing a typical daily move near **1% a day**. That is your gamma scalper's hurdle. If realized daily moves average more than that, long gamma wins. If they average less, theta wins. It also gives you a fast sanity check on any quote: 32 vol is a 2% day, 8 vol is a half-percent day. Compare that number to what the underlying has actually done lately, and you can read richness at a glance without opening a model.",
+      "depth": "The 1% is a standard-deviation style move, not a mean absolute move. The average absolute daily move is roughly 0.8 of it under normal returns. Fat tails mean most days sit below it and a few sit far above.",
+      "id": "burrow-0716",
+      "date": "2026-12-21"
+    },
+    {
+      "topic": "backtest-lab",
+      "topicLabel": "Backtest Lab",
+      "type": "insight",
+      "hook": "Today's index members are tomorrow's look-ahead bias.",
+      "body": "Pull the current S&P 500 constituents, run a ten-year backtest, and you have quietly selected for stocks that **survived and grew into the index**. The losers that were deleted, acquired at a discount, or bankrupted never appear. That is survivorship and look-ahead in one move, because you used future membership to choose past holdings. Momentum and value tests are especially distorted. The fix is point-in-time constituent lists, including delisted names with their delisting returns. If your data vendor cannot tell you what the universe looked like on a given date, your edge estimate is partly a gift from hindsight.",
+      "depth": "Check three things: whether delisted tickers exist in the data, whether fundamentals are stamped with their original release date rather than restated values, and whether the universe is rebuilt on each rebalance date.",
+      "id": "burrow-0717",
+      "date": "2026-12-21"
+    },
+    {
+      "topic": "adhd-working",
+      "topicLabel": "Working With It",
+      "type": "practice",
+      "hook": "Write the next physical action, not the project.",
+      "body": "Task initiation fails when the first step is vague, because a vague step has to be decomposed in working memory before you can begin, and that is the exact resource under load. Replace the project name with a **verb plus object you can do with your hands**: open the term sheet, paste the clause, type the first ugly sentence. This externalizes the planning step so the activation threshold is only the physical start. Write it the evening before, on the surface you will see first. You are not motivating yourself. You are removing a decision that the executive system would otherwise have to make at the worst moment.",
+      "depth": "Test it by asking whether a stranger could do the step with no further questions. If not, it is still a project. Keep the note at the point of action, such as on the keyboard or open in the file.",
+      "id": "burrow-0718",
+      "date": "2026-12-21"
+    },
+    {
+      "topic": "decision-science",
+      "topicLabel": "Decision Science",
+      "type": "history",
+      "hook": "Kahneman's own curriculum team ignored its own base rate.",
+      "body": "Kahneman describes a team he led, writing a decision-making textbook for Israeli schools. After a year of work, he asked each member to estimate time to finish. Guesses clustered around two years. Then he asked Seymour Fox, a curriculum expert, how comparable teams had fared. Fox said roughly 40% never finished, and none of the others took less than seven years. The team had **the outside view in the room and kept the inside view**. They carried on, and the book took about eight years, reportedly never used. Base rates feel irrelevant precisely when your project feels special.",
+      "depth": "Source is Thinking, Fast and Slow, in the planning fallacy chapter. The practical move is to ask for the reference class first, before anyone builds a bottom-up estimate, and then adjust from it.",
+      "id": "burrow-0719",
+      "date": "2026-12-21"
+    },
+    {
+      "topic": "deal-craft",
+      "topicLabel": "Deal Craft",
+      "type": "mechanism",
+      "hook": "An MFN with no defined comparator is a future lawsuit.",
+      "body": "Most disputes over most-favored-nations clauses are not about whether it applies. They are about **what counts as the same**. Same role or same level? Same project or any project in the window? Term by term, or the whole package? If a comparator gets a higher fee but a smaller backend, you may owe the bump or you may not, and the clause should say which. Draft the comparison set, the terms covered, the look-back or look-forward period, and who verifies. Without a verification right, an MFN is a promise you can never check, and the party holding it learns of a breach only by rumor.",
+      "depth": "Expect the counterparty to push for term-by-term cherry-picking in your favor and package-level comparison in theirs. Carve-outs for pre-existing deals and one-off inducements are where most negotiating time should go.",
+      "id": "burrow-0720",
+      "date": "2026-12-21"
+    },
     {
       "topic": "options-edge",
       "topicLabel": "Options & Edge",
@@ -1151,56 +1201,6 @@
       "depth": "The fix that works is an outside view: pull the actual durations of your last several comparable projects and anchor on the distribution. For a deal or a production schedule, use the reference class of finished ones, not the story you can narrate.",
       "id": "burrow-0605",
       "date": "2026-11-26"
-    },
-    {
-      "topic": "options-edge",
-      "topicLabel": "Options & Edge",
-      "type": "mechanism",
-      "hook": "Black-Scholes delta overstates your hedge when spot and vol move inversely.",
-      "body": "Black-Scholes delta assumes volatility stays put as spot moves. In equity indices it does not. Spot and implied vol are negatively correlated, so rallies tend to compress vol and selloffs tend to expand it. A long call therefore gains less on the way up than its BS delta promises, because vega works against you. The **minimum-variance delta** is smaller than textbook delta for calls and larger in magnitude for puts. Hedge with raw BS delta and you short too much stock against long calls, then wonder why the residual P&L is not noise but a consistent leak.",
-      "depth": "The adjusted hedge is BS delta plus vega times the expected change in implied vol per unit of spot move. Hull and White's work on minimum-variance delta formalized this and fitted the second term empirically. The correction is largest for short-dated options and for strikes away from the money, where vega per unit of delta is highest.",
-      "id": "burrow-0596",
-      "date": "2026-11-25"
-    },
-    {
-      "topic": "backtest-lab",
-      "topicLabel": "Backtest Lab",
-      "type": "practice",
-      "hook": "Pick the middle of a parameter plateau, never the peak.",
-      "body": "Sweep a parameter and plot the performance surface. A real edge looks like a broad plateau: neighbors at 18, 20, and 22 days all work about equally well. A fitted artifact looks like a spike, where 20 is great and 19 and 21 are mediocre. The spike is where noise happened to line up with your sample. **Choose the center of the widest plateau**, accept a slightly lower headline number, and treat the peak value as an upward-biased estimate of what you will earn. If no plateau exists, you do not have a parameter problem. You have no signal.",
-      "depth": "A quick test: perturb every parameter by 10 to 20 percent at once and rerun. If Sharpe collapses, the strategy lives on a knife edge that live trading will find. Also check the plateau across subperiods, since a surface that is flat in aggregate but peaked differently each year is still unstable.",
-      "id": "burrow-0597",
-      "date": "2026-11-25"
-    },
-    {
-      "topic": "decision-science",
-      "topicLabel": "Decision Science",
-      "type": "mechanism",
-      "hook": "Decomposed estimates win because independent errors cancel in log space.",
-      "body": "Fermi estimation works for a mechanical reason. Most quantities are products of factors, so errors are multiplicative and live in log space. Guess five factors with independent over and under misses, and the misses partly offset: the total log error grows roughly with the **square root of the number of factors**, not linearly. One gut guess at the whole thing carries a single uncorrelated error with nothing to cancel it. Decomposition also exposes which factor you know least about, so you can spend research there instead of everywhere.",
-      "depth": "The caveat is correlation. If your errors share a cause, such as anchoring every factor to the same optimistic story, they stack instead of cancel, and decomposition can feel rigorous while being just as wrong. Pick factors you can estimate from different reference classes to keep the errors independent.",
-      "id": "burrow-0598",
-      "date": "2026-11-25"
-    },
-    {
-      "topic": "adhd-working",
-      "topicLabel": "Working With It",
-      "type": "practice",
-      "hook": "Weak inhibition means add friction to the distraction, not willpower.",
-      "body": "If response inhibition is the impaired step, a plan that depends on inhibiting is a plan that depends on the broken part. Move the intervention upstream of the impulse. Log out of the site after each use, delete the app and use the browser version, put the phone in another room, or route the feed through a blocker that needs a typed passphrase. Each added step gives the slower deliberate system time to catch up before the automatic response completes. **Raise the cost of the distraction** instead of trying to resist it a hundred times a day.",
-      "depth": "Friction works best when it is applied to specific cues you already know trigger you, and when it is cheap for the wanted behavior in the same place. Review it monthly: workarounds creep in, such as saving the password, and each shortcut quietly removes the barrier you built.",
-      "id": "burrow-0599",
-      "date": "2026-11-25"
-    },
-    {
-      "topic": "hollywood-history",
-      "topicLabel": "Hollywood History",
-      "type": "history",
-      "hook": "SAG sold pre-1960 film residuals for a $2.25 million fund.",
-      "body": "In 1960, under president Ronald Reagan, the Screen Actors Guild struck over payment when studios sold their film libraries to television. The settlement waived any residuals on films made before 1960 and paid **$2.25 million into the guild's pension and welfare fund** instead. Actors in those films got nothing on later TV airings. Studios got decades of library revenue free of a participation claim. It also set the template: a one-time lump sum traded for a permanent right, struck at the moment nobody could yet price the new window.",
-      "depth": "The same pattern recurred with home video in the 1980s, when guilds accepted low video residual formulas, and again with streaming buyouts. The rhyme is that a new exhibition window's value is unknowable at signing, and the party giving up the perpetual right is usually the one who guesses low.",
-      "id": "burrow-0600",
-      "date": "2026-11-25"
     }
   ]
 }
